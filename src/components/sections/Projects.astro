@@ -25,12 +25,96 @@ import { Image } from "astro:assets";
 <section class="max-w-full mt-16 overflow-hidden" id="projects">
   <h2 class="font-semibold text-2xl mb-4">Projects</h2>
   <div class="grid grid-cols-2 gap-x-5 gap-y-6 w-full max-w-full min-w-0">
-    {
-      projects.map((project, i) => {
-        const titleHref = project.readMore ?? project.link;
-        return i === 0 ? (
-          <Card className="p-6 flex-center gap-6 col-span-2 group relative min-w-0">
-            <div class="flex-1 overflow-clip rounded-md relative h-full hidden md:block">
+    {projects.map((project, i) => {
+      const titleHref = project.readMore ?? project.link;
+      return i === 0 ? (
+        <Card className="p-6 flex-center gap-6 col-span-2 group relative min-w-0">
+          <div class="flex-1 overflow-clip rounded-md relative h-full hidden md:block">
+            <Image
+              src={project.imagePath}
+              alt={project.title}
+              class={cn(
+                "object-cover w-full rounded-md group-hover:scale-105 transition-all duration-200",
+                project.readMore && "group-hover:brightness-20"
+              )}
+            />
+            {project.readMore && (
+              <a
+                href={project.readMore}
+                class={cn(
+                  buttonVariants({ variant: "link" }),
+                  "absolute top-1/2 left-1/2 -translate-1/2 z-100 hidden group-hover:inline-flex text-xl hover:underline"
+                )}
+              >
+                Read More <ArrowRight className="size-6" />
+              </a>
+            )}
+          </div>
+          <div class="flex-1 h-full flex flex-col items-start gap-4 md:gap-2 min-w-0">
+            <div class="space-y-2">
+              <CardTitle>
+                {titleHref ? (
+                  <a
+                    href={titleHref}
+                    target={project.readMore ? undefined : "_blank"}
+                    rel={project.readMore ? undefined : "noopener noreferrer"}
+                  >
+                    {project.title}
+                  </a>
+                ) : (
+                  project.title
+                )}
+              </CardTitle>
+              <CardDescription className="break-words">
+                {project.description}
+              </CardDescription>
+            </div>
+            <div class="flex md:flex-col md:gap-4 justify-between w-full items-center md:items-start md:align-star h-full">
+              {project.techs && (
+                <div class="space-x-2 text-sm hidden sm:block">
+                  {project.techs.map((tech) => (
+                    <Badge variant="secondary">{tech}</Badge>
+                  ))}
+                </div>
+              )}
+              <div class="flex gap-4">
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    class={cn(buttonVariants({ variant: "secondary" }))}
+                  >
+                    <ExternalLink className="size-4" />
+                    View Live
+                  </a>
+                )}
+                {project.code && (
+                  <a
+                    href={project.code}
+                    target="_blank"
+                    class={cn(buttonVariants({ variant: "link" }))}
+                  >
+                    <CodeXml className="size-4" />
+                    Code
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </Card>
+      ) : (
+        <Card className="group col-span-2 md:col-span-1 min-w-0 overflow-hidden">
+          <CardHeader className="min-w-0">
+            <CardTitle>{project.title}</CardTitle>
+            <CardDescription className="break-words">
+              {project.description}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="hidden md:block">
+            <AspectRatio
+              ratio={16 / 9}
+              className="overflow-clip rounded-md relative"
+            >
               <Image
                 src={project.imagePath}
                 alt={project.title}
@@ -50,121 +134,35 @@ import { Image } from "astro:assets";
                   Read More <ArrowRight className="size-6" />
                 </a>
               )}
-            </div>
-            <div class="flex-1 h-full flex flex-col items-start gap-4 md:gap-2 min-w-0">
-              <div class="space-y-2">
-                <CardTitle>
-                  {titleHref ? (
-                    <a
-                      href={titleHref}
-                      target={project.readMore ? undefined : "_blank"}
-                      rel={project.readMore ? undefined : "noopener noreferrer"}
-                    >
-                      {project.title}
-                    </a>
-                  ) : (
-                    project.title
-                  )}
-                </CardTitle>
-                <CardDescription className="break-words">
-                  {project.description}
-                </CardDescription>
-              </div>
-              <div class="flex md:flex-col md:gap-4 justify-between w-full items-center md:items-start md:align-star h-full">
-                {project.techs && (
-                  <div class="space-x-2 text-sm hidden sm:block">
-                    {project.techs.map((tech) => (
-                      <Badge variant="secondary">{tech}</Badge>
-                    ))}
-                  </div>
-                )}
-                <div class="flex gap-4">
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      class={cn(buttonVariants({ variant: "secondary" }))}
-                    >
-                      <ExternalLink className="size-4" />
-                      View Live
-                    </a>
-                  )}
-                  {project.code && (
-                    <a
-                      href={project.code}
-                      target="_blank"
-                      class={cn(buttonVariants({ variant: "link" }))}
-                    >
-                      <CodeXml className="size-4" />
-                      Code
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          </Card>
-        ) : (
-          <Card className="group col-span-2 md:col-span-1 min-w-0 overflow-hidden">
-            <CardHeader className="min-w-0">
-              <CardTitle>{project.title}</CardTitle>
-              <CardDescription className="break-words">
-                {project.description}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="hidden md:block">
-              <AspectRatio
-                ratio={16 / 9}
-                className="overflow-clip rounded-md relative"
+            </AspectRatio>
+          </CardContent>
+          <CardFooter className="justify-between gap-3 flex-wrap">
+            {project.link && (
+              <a
+                class="flex gap-2 text-sm text-muted-foreground hover:underline items-center"
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <Image
-                  src={project.imagePath}
-                  alt={project.title}
-                  class={cn(
-                    "object-cover w-full rounded-md group-hover:scale-105 transition-all duration-200",
-                    project.readMore && "group-hover:brightness-20"
-                  )}
-                />
-                {project.readMore && (
-                  <a
-                    href={project.readMore}
-                    class={cn(
-                      buttonVariants({ variant: "link" }),
-                      "absolute top-1/2 left-1/2 -translate-1/2 z-100 hidden group-hover:inline-flex text-xl hover:underline"
-                    )}
-                  >
-                    Read More <ArrowRight className="size-6" />
-                  </a>
-                )}
-              </AspectRatio>
-            </CardContent>
-            <CardFooter className="justify-between gap-3 flex-wrap">
-              {project.link && (
-                <a
-                  class="flex gap-2 text-sm text-muted-foreground hover:underline items-center"
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <SquareArrowOutUpRight className="size-4" />
-                  View Live
-                </a>
-              )}
-              {project.code && (
-                <a
-                  class="flex gap-2 text-sm text-muted-foreground hover:underline items-center"
-                  href={project.code}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <CodeXml className="size-4" />
-                  Code
-                </a>
-              )}
-            </CardFooter>
-          </Card>
-        );
-      })
-    }
+                <SquareArrowOutUpRight className="size-4" />
+                View Live
+              </a>
+            )}
+            {project.code && (
+              <a
+                class="flex gap-2 text-sm text-muted-foreground hover:underline items-center"
+                href={project.code}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <CodeXml className="size-4" />
+                Code
+              </a>
+            )}
+          </CardFooter>
+        </Card>
+      );
+    })}
   </div>
   <!-- <small
     class="w-fit mx-auto flex-center gap-2 hover:gap-4 transition-all text-muted-foreground mt-4"

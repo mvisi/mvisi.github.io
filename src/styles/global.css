@@ -38,21 +38,20 @@
   --sidebar-border: oklch(0.9276 0.0058 264.5313);
   --sidebar-ring: oklch(0.2046 0 0);
   --font-sans: "Inter Variable", sans-serif;
-  --font-serif: "Lora Variable", serif;
   --font-mono: "Fira Code Variable", monospace;
   --radius: 0.5rem;
   --shadow-2xs: 0px 4px 10px 0px hsl(0 0% 0% / 0.05);
   --shadow-xs: 0px 4px 10px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm: 0px 4px 10px 0px hsl(0 0% 0% / 0.1),
-    0px 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow: 0px 4px 10px 0px hsl(0 0% 0% / 0.1),
-    0px 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow-md: 0px 4px 10px 0px hsl(0 0% 0% / 0.1),
-    0px 2px 4px -1px hsl(0 0% 0% / 0.1);
-  --shadow-lg: 0px 4px 10px 0px hsl(0 0% 0% / 0.1),
-    0px 4px 6px -1px hsl(0 0% 0% / 0.1);
-  --shadow-xl: 0px 4px 10px 0px hsl(0 0% 0% / 0.1),
-    0px 8px 10px -1px hsl(0 0% 0% / 0.1);
+  --shadow-sm:
+    0px 4px 10px 0px hsl(0 0% 0% / 0.1), 0px 1px 2px -1px hsl(0 0% 0% / 0.1);
+  --shadow:
+    0px 4px 10px 0px hsl(0 0% 0% / 0.1), 0px 1px 2px -1px hsl(0 0% 0% / 0.1);
+  --shadow-md:
+    0px 4px 10px 0px hsl(0 0% 0% / 0.1), 0px 2px 4px -1px hsl(0 0% 0% / 0.1);
+  --shadow-lg:
+    0px 4px 10px 0px hsl(0 0% 0% / 0.1), 0px 4px 6px -1px hsl(0 0% 0% / 0.1);
+  --shadow-xl:
+    0px 4px 10px 0px hsl(0 0% 0% / 0.1), 0px 8px 10px -1px hsl(0 0% 0% / 0.1);
   --shadow-2xl: 0px 4px 10px 0px hsl(0 0% 0% / 0.25);
   --tracking-normal: 0px;
   --spacing: 0.25rem;
@@ -92,21 +91,20 @@
   --sidebar-border: oklch(0.2686 0 0);
   --sidebar-ring: oklch(0.9851 0 0);
   --font-sans: "Inter Variable", sans-serif;
-  --font-serif: "Lora Variable", serif;
   --font-mono: "Fira Code Variable", monospace;
   --radius: 0.5rem;
   --shadow-2xs: 0px 4px 15px 0px hsl(0 0% 0% / 0.13);
   --shadow-xs: 0px 4px 15px 0px hsl(0 0% 0% / 0.13);
-  --shadow-sm: 0px 4px 15px 0px hsl(0 0% 0% / 0.25),
-    0px 1px 2px -1px hsl(0 0% 0% / 0.25);
-  --shadow: 0px 4px 15px 0px hsl(0 0% 0% / 0.25),
-    0px 1px 2px -1px hsl(0 0% 0% / 0.25);
-  --shadow-md: 0px 4px 15px 0px hsl(0 0% 0% / 0.25),
-    0px 2px 4px -1px hsl(0 0% 0% / 0.25);
-  --shadow-lg: 0px 4px 15px 0px hsl(0 0% 0% / 0.25),
-    0px 4px 6px -1px hsl(0 0% 0% / 0.25);
-  --shadow-xl: 0px 4px 15px 0px hsl(0 0% 0% / 0.25),
-    0px 8px 10px -1px hsl(0 0% 0% / 0.25);
+  --shadow-sm:
+    0px 4px 15px 0px hsl(0 0% 0% / 0.25), 0px 1px 2px -1px hsl(0 0% 0% / 0.25);
+  --shadow:
+    0px 4px 15px 0px hsl(0 0% 0% / 0.25), 0px 1px 2px -1px hsl(0 0% 0% / 0.25);
+  --shadow-md:
+    0px 4px 15px 0px hsl(0 0% 0% / 0.25), 0px 2px 4px -1px hsl(0 0% 0% / 0.25);
+  --shadow-lg:
+    0px 4px 15px 0px hsl(0 0% 0% / 0.25), 0px 4px 6px -1px hsl(0 0% 0% / 0.25);
+  --shadow-xl:
+    0px 4px 15px 0px hsl(0 0% 0% / 0.25), 0px 8px 10px -1px hsl(0 0% 0% / 0.25);
   --shadow-2xl: 0px 4px 15px 0px hsl(0 0% 0% / 0.63);
 }
 
@@ -146,7 +144,6 @@
 
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
-  --font-serif: var(--font-serif);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -190,9 +187,9 @@ html {
 
 @layer utilities {
   .flex-center {
-    @apply flex flex-row justify-center items-center;
+    @apply flex flex-row items-center justify-center;
   }
   .flex-col-center {
-    @apply flex flex-col justify-center items-center;
+    @apply flex flex-col items-center justify-center;
   }
 }
