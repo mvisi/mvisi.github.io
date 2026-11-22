@@ -1,5 +1,5 @@
 import mcRankedLeaguesImg from "@/assets/projectImages/mc-ranked-leagues.webp";
-import mjeksiaImg from "@/assets/projectImages/image.png";
+import mjeksiaImg from "@/assets/projectImages/mjeksia-online.webp";
 import skanderbegImg from "@/assets/projectImages/skanderbeg.webp";
 
 const projects: {

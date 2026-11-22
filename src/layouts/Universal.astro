@@ -8,9 +8,10 @@ interface Props {
   title?: string;
   description?: string;
   image?: ImageMetadata;
+  type?: "website" | "article";
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, type } = Astro.props;
 ---
 
 <!doctype html>
@@ -20,6 +21,7 @@ const { title, description, image } = Astro.props;
       title={title ? `${title} | ${SITE_TITLE}` : SITE_TITLE}
       description={description || SITE_DESCRIPTION}
       image={image}
+      type={type}
     />
   </head>
   <body>

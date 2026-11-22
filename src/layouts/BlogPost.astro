@@ -21,7 +21,12 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const showToc = toc.length > 1;
 ---
 
-<Universal title={title} description={description} image={heroImage}>
+<Universal
+  title={title}
+  description={description}
+  image={heroImage}
+  type="article"
+>
   <div
     data-progress
     aria-hidden="true"
