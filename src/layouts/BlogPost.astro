@@ -1,45 +1,176 @@
 ---
 import { Image } from "astro:assets";
+import type { MarkdownHeading } from "astro";
 import type { CollectionEntry } from "astro:content";
-import FormattedDate from "../components/FormattedDate.astro";
-import Universal from "./Universal.astro";
+import FormattedDate from "@/components/FormattedDate.astro";
+import PostList from "@/components/PostList.astro";
+import Universal from "@/layouts/Universal.astro";
+import { readingTime } from "@/lib/readingTime";
 
-type Props = CollectionEntry<"blog">["data"] & {
-  id: CollectionEntry<"blog">["id"];
-};
+interface Props {
+  post: CollectionEntry<"blog">;
+  headings: MarkdownHeading[];
+  related: CollectionEntry<"blog">[];
+}
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { post, headings, related } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage } = post.data;
+
+// Only h2 and h3 go in the contents; a single section isn't worth listing.
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const showToc = toc.length > 1;
 ---
 
-<Universal title={title} description={description}>
-  <main class="w-full pt-20 md:pt-24">
-    <article class="prose prose-invert max-w-none w-full">
-      {heroImage && (
-        <div class="hero-image -mx-4 sm:-mx-8 lg:-mx-16 xl:-mx-24 mb-10 md:mb-12">
-          <Image
-            width={1600}
-            height={800}
-            src={heroImage}
-            alt=""
-            class="w-full h-auto rounded-none"
-          />
-        </div>
+<Universal title={title} description={description} image={heroImage}>
+  <div
+    data-progress
+    aria-hidden="true"
+    class="fixed inset-x-0 top-0 z-20 h-0.5 origin-left bg-accent"
+    style="transform: scaleX(0)"
+  ></div>
+
+  <article id="top" class="relative scroll-mt-8 pt-8 sm:pt-16">
+    <header class="mb-10">
+      <a href="/blog" class="link text-sm text-muted-foreground">
+        All posts
+      </a>
+      <h1 class="mt-6 text-[clamp(1.625rem,1.2rem+1.6vw,2.125rem)] leading-[1.2] font-medium tracking-[-0.022em] text-balance">
+        {title}
+      </h1>
+      <p class="mt-3 text-pretty text-muted-foreground">{description}</p>
+      <p class="mt-4 text-sm text-muted-foreground tabular-nums">
+        <FormattedDate date={pubDate} />
+        <span aria-hidden="true"> · </span>
+        {readingTime(post.body)} min read
+        {updatedDate && (
+          <>
+            <span aria-hidden="true"> · </span>
+            Updated <FormattedDate date={updatedDate} />
+          </>
+        )}
+      </p>
+    </header>
+
+    {heroImage && (
+      <Image
+        src={heroImage}
+        alt=""
+        widths={[640, 1280]}
+        sizes="(min-width: 42rem) 39rem, 100vw"
+        class="mb-10 w-full rounded-xl bg-muted"
+      />
+    )}
+
+    <div
+      data-post-body
+      class="prose max-w-none prose-neutral prose-invert prose-headings:scroll-mt-8 prose-headings:font-medium prose-headings:tracking-[-0.015em] prose-a:decoration-foreground/30 prose-a:underline-offset-[0.2em] hover:prose-a:decoration-foreground prose-code:font-normal"
+    >
+      <slot />
+    </div>
+
+    {/* Wide screens only. The top padding matches the article's so the list
+        lines up with the "All posts" link, then it sticks while scrolling. */}
+    {showToc && (
+      <aside class="absolute inset-y-0 left-full ml-12 hidden w-52 pt-16 xl:block">
+        <nav aria-label="On this page" class="sticky top-16 text-sm">
+          <p class="mb-3 font-medium">On this page</p>
+          <ul data-toc class="border-l text-muted-foreground">
+            {toc.map((h) => (
+              <li class:list={[h.depth === 3 && "pl-3"]}>
+                <a
+                  href={`#${h.slug}`}
+                  class="-ml-px block border-l border-transparent py-1 pl-3 transition-colors hover:text-foreground aria-[current=true]:border-foreground aria-[current=true]:text-foreground"
+                >
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+    )}
+
+    <footer class="mt-16 border-t pt-8">
+      {related.length > 0 && (
+        <section aria-labelledby="read-more-title" class="mb-12">
+          <h2
+            id="read-more-title"
+            class="mb-6 font-medium text-muted-foreground"
+          >
+            Read more
+          </h2>
+          <PostList posts={related} />
+        </section>
       )}
-      <div>
-        <div>
-          <div>
-            <FormattedDate date={pubDate} />
-            {updatedDate && (
-              <small>
-                Last updated on <FormattedDate date={updatedDate} />
-              </small>
-            )}
-          </div>
-          <h1>{title}</h1>
-          <hr />
-        </div>
-        <slot />
+      <div class="flex justify-between text-sm text-muted-foreground">
+        <a href="/blog" class="link">
+          All posts
+        </a>
+        <a href="#top" class="link">
+          Back to top
+        </a>
       </div>
-    </article>
-  </main>
+    </footer>
+  </article>
 </Universal>
+
+<script>
+  // Drives the reading progress bar and highlights the current section in the
+  // contents. Re-runs on every ClientRouter page load.
+  function start(body: HTMLElement) {
+    const bar = document.querySelector<HTMLElement>("[data-progress]");
+    const links = [
+      ...document.querySelectorAll<HTMLAnchorElement>("[data-toc] a"),
+    ];
+    const headings = [
+      ...new Set(links.map((link) => decodeURIComponent(link.hash.slice(1)))),
+    ]
+      .map((id) => document.getElementById(id))
+      .filter((h) => h !== null);
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = body.getBoundingClientRect();
+      const scrollable = rect.height - window.innerHeight;
+      const progress =
+        scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 1;
+      if (bar) bar.style.transform = `scaleX(${progress})`;
+
+      // The current section is the last heading above the top fifth of the
+      // screen, or the last one once the page is scrolled to the bottom.
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      let active = "";
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top < window.innerHeight * 0.2) {
+          active = heading.id;
+        }
+      }
+      if (atBottom && headings.length) active = headings.at(-1)?.id ?? active;
+      for (const link of links) {
+        const current = decodeURIComponent(link.hash.slice(1)) === active;
+        if (current) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+    };
+    const schedule = () => (frame ||= requestAnimationFrame(update));
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }
+
+  let stop = () => {};
+  document.addEventListener("astro:page-load", () => {
+    stop();
+    const body = document.querySelector<HTMLElement>("[data-post-body]");
+    stop = body ? start(body) : () => {};
+  });
+</script>

@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from "astro:content";
+import FormattedDate from "@/components/FormattedDate.astro";
+import { readingTime } from "@/lib/readingTime";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="-my-4">
+  {posts.map((post) => (
+    <li class="border-b last:border-b-0">
+      <a href={`/blog/${post.id}/`} class="group block py-4">
+        <span class="flex flex-col gap-x-6 sm:flex-row sm:items-baseline sm:justify-between">
+          <span class="font-medium underline decoration-transparent underline-offset-[0.2em] transition-colors group-hover:decoration-foreground/40">
+            {post.data.title}
+          </span>
+          <span class="order-first shrink-0 text-sm text-muted-foreground tabular-nums sm:order-last">
+            <FormattedDate date={post.data.pubDate} />
+            <span aria-hidden="true"> · </span>
+            {readingTime(post.body)} min read
+          </span>
+        </span>
+        <span class="mt-1 block text-pretty text-muted-foreground">
+          {post.data.description}
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

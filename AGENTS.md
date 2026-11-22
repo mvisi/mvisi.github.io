@@ -17,13 +17,9 @@ Use concise comments to explain non-obvious intent or constraints.
 
 ## Pages and components
 
-The site ships no client JavaScript: React components render to static HTML at
-build time. Add a `client:` directive only when a component needs interactivity
-in the browser, and prefer an Astro component when it doesn't.
-
-`src/components/ui` holds shadcn components. Add new ones with
-`bunx shadcn@latest add <name>` only when a page uses them, and remove ones
-that stop being used along with their dependencies.
+Pages are Astro components rendered to static HTML, with no UI framework. Keep
+client JavaScript to small `<script>` tags, like the home page's WebGL
+starfield, the copy button, and the footer clock.
 
 ## Documentation
 

@@ -1,41 +1,96 @@
-import hangmanImg from "@/assets/projectImages/hangman-ranked-profile.webp";
-import mcRankedLeaguesImg from "@/assets/projectImages/mc-ranked-leagues.png";
+import mcRankedLeaguesImg from "@/assets/projectImages/mc-ranked-leagues.webp";
 import mjeksiaImg from "@/assets/projectImages/image.png";
+import skanderbegImg from "@/assets/projectImages/skanderbeg.webp";
 
-const projects = [
+const projects: {
+  title: string;
+  slug: string;
+  description: string;
+  techs: string[];
+  readMore?: string;
+  link?: string;
+  code?: string;
+  imagePath: ImageMetadata;
+}[] = [
   {
     title: "MC Ranked Leagues",
     slug: "mscl-website",
     description:
-      "Public scoreboard for a Minecraft speedrunning league with around 1,300 players, covering standings, match history, player stats, and the entire data layer for the event.",
+      "Live standings, match history, and player stats for a Minecraft speedrunning league of 1,300 players.",
     techs: ["Astro", "React", "Convex"],
-    status: "Production",
-    link: "https://mscl.pages.dev/",
-    code: "https://github.com/Notava1ble/mscl-website",
+    link: "https://rankedleagues.com/",
+    code: "https://github.com/mvisi/mscl-website",
     imagePath: mcRankedLeaguesImg,
+  },
+  {
+    title: "Skanderbeg at Krujë",
+    slug: "skanderbeg",
+    description:
+      "Ride Skanderbeg's horse across 20 km of 1443 Albania, from the walls of Krujë to the Adriatic shore.",
+    techs: ["three.js", "JavaScript"],
+    link: "https://skanderbeg.pages.dev/",
+    imagePath: skanderbegImg,
   },
   {
     title: "Mjeksia Online",
     slug: "mjeksia-online",
     description:
-      "An offline Android study app for Albanian medical students preparing for the state exam, with the official question bank, mock exams, review, history, and explanations.",
+      "Offline Android app for the Albanian medical state exam, with the full 3,000-question bank and mock tests.",
     techs: ["Expo", "React Native", "SQLite"],
-    status: "Android",
     readMore: "/blog/mjeksiaonlinedetails/",
-    code: "https://github.com/Notava1ble/mjeksia-online",
+    code: "https://github.com/mvisi/mjeksia-online",
     imagePath: mjeksiaImg,
+  },
+];
+
+// Smaller projects, listed without screenshots. No href means the repo is private.
+export const moreProjects: {
+  title: string;
+  description: string;
+  href?: string;
+}[] = [
+  {
+    title: "Seed Explorer",
+    description:
+      "Minecraft world generation ported to Rust and WebAssembly, to explore MCSR Ranked seeds and replays in 3D in the browser.",
+    href: "https://mcsr-browser.pages.dev/",
+  },
+  {
+    title: "mcsrranked-sdk",
+    description: "Typed TypeScript client for the MCSR Ranked API, on npm.",
+    href: "https://mcsrranked-sdk.mvisi.dev/",
+  },
+  {
+    title: "Matura Nota",
+    description:
+      "Instant search through national exam results for 25,000 Albanian students.",
+    href: "https://mvisi.dev/matura-nota/",
+  },
+  {
+    title: "Finelist",
+    description:
+      "Offline Android app for tracking and ranking the shows and films you watch.",
+  },
+  {
+    title: "Travel Map",
+    description:
+      "Offline Android map of the places you've been, drawn with Skia.",
+  },
+  {
+    title: "MCSR Ranked Mobile",
+    description: "Android app for MCSR Ranked, built with Expo.",
+    href: "https://github.com/mvisi/mcsr-ranked-app",
   },
   {
     title: "Hangman Ranked",
-    slug: "hangman-ranked",
+    description: "Real-time multiplayer Hangman with matchmaking and Elo.",
+    href: "https://hangman-ranked.vercel.app/",
+  },
+  {
+    title: "SpottoYT",
     description:
-      "Real-time Hangman with matchmaking, Elo, solo stats, profiles, and server-side timeouts. It became my playground for learning realtime game logic.",
-    techs: ["NextJs", "TypeScript", "Convex"],
-    status: "Production",
-    readMore: "/blog/hangmanrankeddetails/",
-    link: "https://hangman-ranked.vercel.app/",
-    code: "https://github.com/Notava1ble/hangman-ranked",
-    imagePath: hangmanImg,
+      "Moves Spotify playlists to YouTube Music, matching 96% of songs.",
+    href: "https://github.com/mvisi/spottoyt",
   },
 ];
 

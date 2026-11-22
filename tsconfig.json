@@ -6,8 +6,6 @@
     "noUncheckedIndexedAccess": true,
     "noUncheckedSideEffectImports": true,
     "noFallthroughCasesInSwitch": true,
-    "jsx": "react-jsx",
-    "jsxImportSource": "react",
     "paths": { "@/*": ["./src/*"] }
   }
 }

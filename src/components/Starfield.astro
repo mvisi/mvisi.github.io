@@ -1,0 +1,270 @@
+---
+// A dithered night sky behind the top of the home page: three parallax
+// layers of stars that twinkle and drift, over a faint haze. Drawn by one
+// WebGL fragment shader at one pixel per dot, then scaled up with pixelated
+// rendering, so the GPU does very little work. Without WebGL it is simply
+// absent, since it is decorative.
+---
+
+<div
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-105 mask-[linear-gradient(to_bottom,black_40%,transparent)]"
+>
+  <canvas data-starfield class="size-full [image-rendering:pixelated]"></canvas>
+</div>
+
+<script>
+  const CELL = 3; // CSS px per dot
+  const FRAME_MS = 1000 / 30;
+  const STILL_TIME = 6; // Seconds into the animation shown under reduced motion.
+
+  const VERTEX = `
+    attribute vec2 position;
+    void main() { gl_Position = vec4(position, 0.0, 1.0); }
+  `;
+
+  // Each grid square holds at most one star, and star brightness snaps
+  // to whole palette steps so a star is always one solid colour. The
+  // haze is the only part that dithers.
+  const FRAGMENT = `
+    precision highp float;
+    uniform vec2 resolution;
+    uniform float time;
+    uniform vec3 dim;
+    uniform vec3 bright;
+
+    const float STEPS = 2.0;   // palette steps above the background
+    const float LEVELS = 33.0; // tones the field snaps to before dithering
+    const float DRIFT = 0.6;   // cells per second for the nearest layer
+    const float TWINKLE = 0.6;
+    const float NEBULA = 0.5;
+
+    float hash21(vec2 p) {
+      p = fract(p * vec2(123.34, 456.21));
+      p += dot(p, p + 45.32);
+      return fract(p.x * p.y);
+    }
+
+    vec3 permute(vec3 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
+
+    float snoise(vec2 v) {
+      const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+      vec2 i = floor(v + dot(v, C.yy));
+      vec2 x0 = v - i + dot(i, C.xx);
+      vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+      vec4 x12 = x0.xyxy + C.xxzz;
+      x12.xy -= i1;
+      i = mod(i, 289.0);
+      vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+      vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
+      m = m * m;
+      m = m * m;
+      vec3 x = 2.0 * fract(p * C.www) - 1.0;
+      vec3 h = abs(x) - 0.5;
+      vec3 ox = floor(x + 0.5);
+      vec3 a0 = x - ox;
+      m *= 1.79284291400159 - 0.85373472095314 * (a0 * a0 + h * h);
+      vec3 g;
+      g.x = a0.x * x0.x + h.x * x0.y;
+      g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+      return 130.0 * dot(m, g);
+    }
+
+    float fbm(vec2 p) {
+      float sum = 0.0;
+      float amp = 0.5;
+      mat2 rotate = mat2(0.8, -0.6, 0.6, 0.8);
+      for (int i = 0; i < 4; i++) {
+        sum += amp * snoise(p);
+        p = rotate * p * 2.02 + vec2(11.3, 4.7);
+        amp *= 0.5;
+      }
+      return clamp(0.5 + 0.5 * sum / 0.9375, 0.0, 1.0);
+    }
+
+    // 8x8 Bayer threshold, built from the 2x2 pattern [0 2; 3 1] one bit at a time.
+    float bayer(vec2 cell) {
+      vec2 p = mod(cell, 8.0);
+      float value = 0.0;
+      for (int i = 0; i < 3; i++) {
+        vec2 b = mod(floor(p / exp2(float(i))), 2.0);
+        value += (mod(b.x + b.y, 2.0) * 2.0 + b.y) * exp2(float(2 * (2 - i)));
+      }
+      return (value + 0.5) / 64.0;
+    }
+
+    float starLayer(vec2 cell, float grid, vec2 offset, float density, float peak, float seed) {
+      vec2 q = cell + offset;
+      vec2 id = floor(q / grid);
+      vec2 local = floor(q - id * grid);
+      if (hash21(id + seed) > density) return 0.0;
+      vec2 at = floor(vec2(hash21(id + seed + 7.1), hash21(id + seed + 13.7)) * (grid - 2.0)) + 1.0;
+      vec2 d = abs(local - at);
+      float rate = 0.5 + 1.7 * hash21(id + seed + 5.3);
+      float pulse = 0.5 + 0.5 * sin(time * rate + hash21(id + seed + 2.9) * 40.0);
+      float b = peak * (0.45 + 0.55 * hash21(id + seed + 3.3));
+      b *= mix(1.0, pulse, TWINKLE);
+      float core = step(d.x + d.y, 0.5);
+      // The brightest stars get a small cross, one step dimmer than the core.
+      float arms = step(d.x + d.y, 1.5) * step(0.82, b) * (b - 1.0 / STEPS);
+      return max(core * b, arms);
+    }
+
+    float field(vec2 uv) {
+      vec2 cell = uv * resolution;
+      vec2 travel = vec2(1.0, 0.0) * time * DRIFT; // drifting left
+
+      float stars = starLayer(cell, 7.0, travel * 0.3, 0.32, 0.55, 0.0);
+      stars = max(stars, starLayer(cell, 13.0, travel * 0.6, 0.42, 0.85, 41.0));
+      stars = max(stars, starLayer(cell, 23.0, travel, 0.5, 1.0, 83.0));
+      float snapped = max(floor(stars * STEPS + 0.35) / STEPS, 1.0 / STEPS);
+      stars = stars > 0.12 ? snapped : 0.0;
+
+      vec2 p = vec2(uv.x * resolution.x / resolution.y, uv.y) + travel * 0.15 / resolution.y;
+      float haze = smoothstep(0.52, 0.95, fbm(p * 1.4 + vec2(2.3, 7.1)));
+      return max(stars, haze * 0.22 * NEBULA);
+    }
+
+    void main() {
+      vec2 cell = floor(gl_FragCoord.xy);
+      vec2 uv = (cell + 0.5) / resolution;
+      float tone = clamp(field(uv), 0.0, 1.0);
+      tone = floor(tone * (LEVELS - 1.0) + 0.5) / (LEVELS - 1.0);
+
+      float scaled = tone * STEPS;
+      float index = floor(scaled);
+      index = min(index + step(bayer(cell), scaled - index), STEPS);
+      // Index 0 is the page background, left transparent.
+      gl_FragColor = index < 0.5 ? vec4(0.0) : vec4(index < 1.5 ? dim : bright, 1.0);
+    }
+  `;
+
+  // Resolves any CSS colour, oklch and color-mix included, to RGB in 0..1.
+  function resolveColor(css: string): [number, number, number] {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    const probe = document.createElement("span");
+    probe.style.color = css;
+    document.body.append(probe);
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    if (!context) return [0, 0, 0];
+    context.fillStyle = color;
+    context.fillRect(0, 0, 1, 1);
+    const [r = 0, g = 0, b = 0] = context.getImageData(0, 0, 1, 1).data;
+    return [r / 255, g / 255, b / 255];
+  }
+
+  function compile(gl: WebGLRenderingContext, type: number, source: string) {
+    const shader = gl.createShader(type);
+    if (!shader) return null;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    return shader;
+  }
+
+  function start(canvas: HTMLCanvasElement) {
+    const gl = canvas.getContext("webgl", { premultipliedAlpha: false });
+    const program = gl?.createProgram();
+    const vertex = gl && compile(gl, gl.VERTEX_SHADER, VERTEX);
+    const fragment = gl && compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
+    if (!gl || !program || !vertex || !fragment) return () => {};
+    gl.attachShader(program, vertex);
+    gl.attachShader(program, fragment);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return () => {};
+    gl.useProgram(program);
+
+    // One triangle that covers the whole canvas.
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 3, -1, -1, 3]),
+      gl.STATIC_DRAW
+    );
+    const position = gl.getAttribLocation(program, "position");
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+    const resolution = gl.getUniformLocation(program, "resolution");
+    const time = gl.getUniformLocation(program, "time");
+    const dim = gl.getUniformLocation(program, "dim");
+    const bright = gl.getUniformLocation(program, "bright");
+
+    // A non-null alias, since the hoisted functions below lose the narrowing.
+    const webgl = gl;
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+    function applyColors() {
+      webgl.uniform3fv(
+        dim,
+        resolveColor(
+          "color-mix(in oklch, var(--accent) 45%, var(--background))"
+        )
+      );
+      webgl.uniform3fv(bright, resolveColor("var(--accent)"));
+    }
+
+    function resize() {
+      canvas.width = Math.ceil(canvas.clientWidth / CELL);
+      canvas.height = Math.ceil(canvas.clientHeight / CELL);
+      webgl.viewport(0, 0, canvas.width, canvas.height);
+      webgl.uniform2f(resolution, canvas.width, canvas.height);
+    }
+
+    function draw(seconds: number) {
+      webgl.uniform1f(time, seconds);
+      webgl.drawArrays(webgl.TRIANGLES, 0, 3);
+    }
+
+    let frame = 0;
+    let last = 0;
+    let visible = true;
+    function loop(now: number) {
+      frame = requestAnimationFrame(loop);
+      if (now - last < FRAME_MS) return;
+      last = now;
+      draw(now / 1000);
+    }
+    // Animate only while on screen; reduced motion gets one still frame.
+    function play() {
+      cancelAnimationFrame(frame);
+      if (still.matches) draw(STILL_TIME);
+      else if (visible) frame = requestAnimationFrame(loop);
+    }
+    function redraw() {
+      applyColors();
+      resize();
+      if (still.matches) draw(STILL_TIME);
+      else draw(performance.now() / 1000);
+    }
+
+    const intersection = new IntersectionObserver(([entry]) => {
+      visible = entry?.isIntersecting ?? true;
+      play();
+    });
+    const resizer = new ResizeObserver(redraw);
+    intersection.observe(canvas);
+    resizer.observe(canvas);
+    still.addEventListener("change", play);
+
+    redraw();
+    play();
+    return () => {
+      cancelAnimationFrame(frame);
+      intersection.disconnect();
+      resizer.disconnect();
+      still.removeEventListener("change", play);
+    };
+  }
+
+  // Runs on every page load, including ClientRouter navigations back home.
+  let stop = () => {};
+  document.addEventListener("astro:page-load", () => {
+    stop();
+    const canvas =
+      document.querySelector<HTMLCanvasElement>("[data-starfield]");
+    stop = canvas ? start(canvas) : () => {};
+  });
+</script>

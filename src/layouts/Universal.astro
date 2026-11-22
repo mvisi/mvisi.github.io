@@ -14,24 +14,27 @@ const { title, description, image } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" transition:animate={"none"}>
+<html lang="en">
   <head>
     <BaseHead
-      title={title || SITE_TITLE}
+      title={title ? `${title} | ${SITE_TITLE}` : SITE_TITLE}
       description={description || SITE_DESCRIPTION}
       image={image}
     />
   </head>
-  <body class="flex flex-col min-h-screen dark pb-12 overflow-x-hidden">
-    <Navbar />
-    <main
-      class="flex-1 mx-auto xl:w-1/2 md:w-3/4 w-7/8 max-w-[calc(100vw-2rem)] min-w-0"
-      id="content"
-      tabindex="-1"
-      aria-labelledby="page-title"
+  <body>
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-10 focus:bg-background focus:px-3 focus:py-2"
     >
-      <slot />
-    </main>
-    <Footer />
+      Skip to content
+    </a>
+    <div class="mx-auto flex min-h-dvh max-w-[42rem] flex-col px-5 sm:px-6">
+      <Navbar />
+      <main id="content" tabindex="-1" class="flex-1 outline-none">
+        <slot />
+      </main>
+      <Footer />
+    </div>
   </body>
 </html>

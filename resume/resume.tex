@@ -1,0 +1,130 @@
+% Source for public/resume.pdf. Build with Tectonic: tectonic resume/resume.tex --outdir public
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\setmonofont{FiraMono-Regular.otf}[Scale=0.85]
+\usepackage{fontawesome5}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+
+\pagestyle{empty}
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{\vspace{-4pt}\large\bfseries}{}{0em}{\MakeUppercase}[\color{black}\titlerule\vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{\item\small{#1\vspace{-2pt}}}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+\begin{center}
+  \textbf{\Huge Visar Mullaj} \\ \vspace{5pt}
+  \small\texttt{
+    \faPhone*\ +355693707614 $|$
+    \faEnvelope\ \href{mailto:visarmullaj07@gmail.com}{visarmullaj07@gmail.com} $|$
+    \faGithub\ \href{https://github.com/mvisi}{github.com/mvisi} $|$
+    \faGlobe\ \href{https://mvisi.dev}{mvisi.dev}
+  }
+\end{center}
+
+\section{Summary}
+\small{Electrical Engineering student and full-stack developer. I build real-time web apps, mobile apps, and 3D browser projects, mostly in React and TypeScript, and own them from the backend to the UI.}
+
+\section{Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {MC Ranked Leagues \ \textmd{Competitive Gaming Platform}}{Mar. 2026 -- Present}
+    {Freelance Full-Stack Developer, \href{https://rankedleagues.com}{rankedleagues.com}}{Remote}
+    \resumeItemListStart
+      \resumeItem{Built the real-time leaderboard and match platform for \textbf{1,300+ players} and \textbf{1,000 weekly visits}}
+      \resumeItem{Designed the backend for ingesting and querying match results, stats, and history}
+      \resumeItem{\textbf{Tech}: React, Astro, Convex, TypeScript, Tailwind}
+    \resumeItemListEnd
+  \resumeSubheading
+    {Seed Manager \ \textmd{Internal Tooling Platform}}{Apr. 2026 -- May 2026}
+    {Full-Stack Developer}{Remote}
+    \resumeItemListStart
+      \resumeItem{Built an internal tool used by \textbf{20+ testers} to manage \textbf{200+ seeds}, replacing manual workflows}
+      \resumeItem{Added claiming, validation, role-based permissions, and real-time discussion threads}
+      \resumeItem{\textbf{Tech}: React, Vite, Convex, TypeScript, Tailwind}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Projects}
+\resumeSubHeadingListStart
+  \resumeProjectHeading{\textbf{Seed Explorer} $|$ \href{https://mcsr-browser.pages.dev}{\emph{mcsr-browser.pages.dev}}}{}
+    \resumeItemListStart
+      \resumeItem{Ported Minecraft 1.16.1 world generation (biomes, terrain, structures, loot) to Rust, checked against the game}
+      \resumeItem{Runs as WebAssembly in the browser to explore any seed in 3D and play back MCSR Ranked replays}
+      \resumeItem{\textbf{Tech}: Rust, WebAssembly, JavaScript}
+    \resumeItemListEnd
+  \resumeProjectHeading{\textbf{Skanderbeg at Kruj\"e} $|$ \href{https://skanderbeg.pages.dev}{\emph{skanderbeg.pages.dev}}}{}
+    \resumeItemListStart
+      \resumeItem{Real-time 3D ride through a streamed \textbf{20 km} open world around Kruj\"e in 1443}
+      \resumeItem{Rebuilt fortresses, villages, a period map, and touch controls for phones}
+      \resumeItem{\textbf{Tech}: three.js, JavaScript}
+    \resumeItemListEnd
+  \resumeProjectHeading{\textbf{Mjeksia Online}}{}
+    \resumeItemListStart
+      \resumeItem{Offline exam-prep app with a \textbf{3,000-question bank}, mock tests, and mistake tracking}
+      \resumeItem{Turned complex PDFs into a structured dataset and sped up math rendering}
+      \resumeItem{\textbf{Tech}: React Native, Expo, SQLite, Python}
+    \resumeItemListEnd
+  \resumeProjectHeading{\textbf{mcsrranked-sdk} $|$ \href{https://mcsrranked-sdk.mvisi.dev}{\emph{mcsrranked-sdk.mvisi.dev}}}{}
+    \resumeItemListStart
+      \resumeItem{Typed TypeScript SDK for the MCSR Ranked API, published on npm with a documentation site}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Skills}
+\begin{itemize}[leftmargin=0in, label={}]
+  \small{\item{
+    \textbf{Languages}: TypeScript, JavaScript, Python, Rust, SQL \\
+    \textbf{Frameworks}: React, Next.js, Astro, React Native, Expo, three.js \\
+    \textbf{Backend}: Convex, SQLite, Node.js, WebAssembly \\
+    \textbf{Tools}: Tailwind, Git, Vercel, Cloudflare, Bun
+  }}
+\end{itemize}
+
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Polytechnic University of Tirana}{2026 -- Present}
+    {Electrical Engineering}{Tirana, Albania}
+  \resumeSubheading
+    {High School}{2023 -- 2026}
+    {CS50P (Harvard): Certificate}{Durr\"es, Albania}
+\resumeSubHeadingListEnd
+
+\end{document}
