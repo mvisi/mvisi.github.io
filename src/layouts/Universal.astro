@@ -31,12 +31,14 @@ const { title, description, image, type } = Astro.props;
     >
       Skip to content
     </a>
-    <div class="mx-auto flex min-h-dvh max-w-[42rem] flex-col px-5 sm:px-6">
-      <Navbar />
-      <main id="content" tabindex="-1" class="flex-1 outline-none">
-        <slot />
-      </main>
-      <Footer />
+    <div data-world class="relative">
+      <div class="mx-auto flex min-h-dvh max-w-[42rem] flex-col px-5 sm:px-6">
+        <Navbar />
+        <main id="content" tabindex="-1" class="flex-1 outline-none">
+          <slot />
+        </main>
+        <Footer />
+      </div>
     </div>
   </body>
 </html>

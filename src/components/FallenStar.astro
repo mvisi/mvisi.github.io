@@ -1,0 +1,243 @@
+---
+// The loose star on the home page. It starts Fallen star, a small platformer
+// played on the page itself. The game in src/lib/fallenStar is only downloaded
+// once someone reaches for the star, and the star stays hidden without
+// JavaScript.
+
+// Text and button classes for the bar and the touch controls.
+const button =
+  "min-h-10 rounded-md border px-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground";
+const pads = [
+  [
+    { action: "left", label: "Left", path: "M15 5l-7 7 7 7" },
+    { action: "right", label: "Right", path: "M9 5l7 7-7 7" },
+  ],
+  [
+    { action: "down", label: "Down", path: "M5 9l7 7 7-7" },
+    { action: "jump", label: "Jump", path: "M5 15l7-7 7 7" },
+  ],
+];
+---
+
+<button
+  type="button"
+  hidden
+  data-star
+  aria-label="A loose star. Starts a small game."
+  class="group absolute top-[7.9rem] left-[calc(50%+min(50vw,21rem)-6.6rem)] size-[66px] cursor-pointer touch-manipulation p-[16.5px] data-away:invisible sm:top-[11.6rem] sm:left-[calc(50%+13.5rem)]"
+>
+  <svg
+    viewBox="0 0 11 11"
+    shape-rendering="crispEdges"
+    aria-hidden="true"
+    class="loose size-[33px] overflow-visible group-hover:animate-none group-focus-visible:animate-none"
+  >
+    <path
+      d="M5 3h1v1H5zM5 7h1v1H5zM3 5h1v1H3zM7 5h1v1H7z"
+      class="twinkle fill-accent"
+    ></path>
+    <path d="M4 5h3v1H4zM5 4h1v3H5z" class="fill-accent"></path>
+    <g class="invisible group-hover:visible group-focus-visible:visible">
+      <path
+        d="M5 2h1v1h1v1h2v1H8v2H7v1H4V7H3V5H2V4h2V3h1z"
+        class="fill-[oklch(0.93_0.03_262)]"
+      ></path>
+      <path d="M4 5h1v1H4zM6 5h1v1H6z" class="fill-background"></path>
+    </g>
+  </svg>
+</button>
+
+{/* Added to the page when the game starts. */}
+<template data-star-interface>
+  <canvas
+    aria-hidden="true"
+    data-darkness
+    hidden
+    class="pointer-events-none fixed top-0 left-0 z-5 [image-rendering:pixelated]"
+  ></canvas>
+  <canvas
+    aria-hidden="true"
+    data-sprites
+    hidden
+    class="pointer-events-none fixed top-0 left-0 z-6"
+  ></canvas>
+  <div
+    data-bar
+    data-off
+    inert
+    tabindex="-1"
+    class="fixed inset-x-0 top-0 z-10 border-b bg-background text-[0.9375rem]/snug outline-none transition-transform duration-350 ease-out data-end:top-auto data-end:bottom-0 data-end:border-t data-end:border-b-0 data-end:pb-[env(safe-area-inset-bottom)] data-off:-translate-y-[110%] data-end:data-off:translate-y-[110%]"
+  >
+    <div class="mx-auto flex min-h-17 max-w-[42rem] items-center justify-between gap-x-5 gap-y-3 px-5 py-3 in-data-end:max-sm:flex-col in-data-end:max-sm:items-start">
+      <div>
+        <p role="status" class="text-balance"></p>
+        <div data-pieces aria-hidden="true" class="mt-1 flex gap-1.5">
+          {Array.from({ length: 6 }, () => (
+            <svg
+              viewBox="0 0 3 3"
+              shape-rendering="crispEdges"
+              class="size-[9px] fill-border data-found:fill-accent"
+            >
+              <path d="M1 0h1v1h1v1H2v1H1V2H0V1h1z" />
+            </svg>
+          ))}
+        </div>
+      </div>
+      <div class="flex shrink-0 gap-2">
+        <button type="button" data-again hidden class={button}>
+          Play again
+        </button>
+        <button type="button" data-leave class={button}>
+          Leave
+        </button>
+      </div>
+    </div>
+  </div>
+  <div
+    data-pads
+    data-off
+    inert
+    class="pointer-events-none fixed inset-x-0 bottom-0 z-10 hidden justify-between px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] transition-opacity duration-300 in-[.touch]:flex data-off:invisible data-off:opacity-0"
+  >
+    {pads.map((side) => (
+      <div class="flex gap-2.5">
+        {side.map(({ action, label, path }) => (
+          <button
+            type="button"
+            data-action={action}
+            aria-label={label}
+            class="pointer-events-auto grid h-17 w-18 touch-none place-items-center rounded-xl border bg-background/80 text-muted-foreground data-down:border-accent data-down:bg-muted"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="pointer-events-none size-5.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d={path} />
+            </svg>
+          </button>
+        ))}
+      </div>
+    ))}
+  </div>
+</template>
+
+<style>
+  /* At rest it is one more star in the sky, a little out of step with the others. */
+  @media (prefers-reduced-motion: no-preference) {
+    .twinkle {
+      animation: twinkle 2.6s steps(1) infinite;
+    }
+    .loose {
+      animation: loose 9s 3s infinite;
+    }
+  }
+  @keyframes twinkle {
+    45% {
+      opacity: 0.15;
+    }
+    70% {
+      opacity: 0.6;
+    }
+  }
+  @keyframes loose {
+    0%,
+    86%,
+    100% {
+      transform: none;
+    }
+    88% {
+      transform: translate(0, 3px);
+    }
+    90% {
+      transform: translate(3px, 6px);
+    }
+    92% {
+      transform: translate(-3px, 9px);
+    }
+    94% {
+      transform: translate(0, 9px);
+    }
+    97% {
+      transform: translate(0, -3px);
+    }
+  }
+
+  :global(html.playing) {
+    scroll-behavior: auto;
+    overscroll-behavior: none;
+  }
+  :global(html.playing body) {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  /* Keeps the footer clear of the touch controls. */
+  :global(html.playing.touch [data-world]) {
+    padding-bottom: 6.5rem;
+  }
+</style>
+
+<script>
+  import { createSky } from "@/lib/fallenStar/sky";
+  import type { Game } from "@/lib/fallenStar/game";
+
+  const SECRET = "ylli"; // Albanian for star
+
+  function setUp(star: HTMLButtonElement, signal: AbortSignal) {
+    const starfield = document.querySelector<HTMLElement>("[data-starfield]");
+    if (!starfield) return;
+    const sky = createSky(star, starfield, signal);
+
+    let loading: Promise<Game> | undefined;
+    function load() {
+      loading ??= import("@/lib/fallenStar/game").then(({ createGame }) =>
+        createGame(star, sky, signal)
+      );
+      // A failed download can be tried again.
+      loading.catch(() => (loading = undefined));
+      return loading;
+    }
+    async function start(byKey: boolean) {
+      const game = await load();
+      if (!signal.aborted) game.start(byKey);
+    }
+
+    star.addEventListener("pointerenter", () => void load(), { signal });
+    star.addEventListener("focus", () => void load(), { signal });
+    star.addEventListener("click", (event) => void start(!event.detail), {
+      signal,
+    });
+    document
+      .querySelector("[data-local-time]")
+      ?.addEventListener("click", sky.celebrate, { signal });
+
+    let typed = "";
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        typed = (typed + event.key.toLowerCase()).slice(-SECRET.length);
+        if (typed === SECRET) void start(false);
+      },
+      { signal }
+    );
+    star.hidden = false;
+    console.log(`One star is loose. Or type ${SECRET}.`);
+  }
+
+  // Runs on every page load, including ClientRouter navigations back home.
+  let controller = new AbortController();
+  document.addEventListener("astro:page-load", () => {
+    const star = document.querySelector<HTMLButtonElement>("[data-star]");
+    if (star) setUp(star, controller.signal);
+  });
+  document.addEventListener("astro:before-swap", () => {
+    controller.abort();
+    controller = new AbortController();
+  });
+</script>
