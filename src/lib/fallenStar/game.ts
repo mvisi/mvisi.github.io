@@ -197,7 +197,8 @@ export function createGame(
   // Holds what the missions add to the page.
   const layer = document.createElement("div");
   layer.ariaHidden = "true";
-  layer.className = "absolute top-0 left-0 *:absolute *:whitespace-nowrap";
+  layer.className =
+    "absolute top-0 left-0 *:absolute *:whitespace-nowrap *:transition-none";
   page.world.append(layer);
 
   let mode: Mode = "quiet";
