@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visar Mullaj</title>
+<meta name="description" content="Visar Mullaj, an Electrical Engineering student in Tirana who builds web and mobile apps with React and TypeScript.">
+<link rel="stylesheet" href="../assets/fonts/road.css">
+<style>
+/* The road to Krujë: the portfolio is one map. Scrolling rides the road from the sea to the walls. */
+:root{--sea:#0b5563;--ink:#0e2622;--road:#d3122f;--sans:Overpass,system-ui,sans-serif;--water:Spectral,Georgia,serif}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 18px/1.45 var(--sans);color:var(--ink);background:#fff;overflow-x:clip;color-scheme:light}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--road);outline-offset:3px}
+ul{list-style:none;padding:0}img{display:block;max-width:100%}
+.links{display:flex;flex-wrap:wrap;gap:6px 24px;font-weight:700}
+.ride{height:660vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--sea)}
+.world{position:absolute;left:0;top:0;width:4800px;height:2500px;transform-origin:0 0;will-change:transform}
+.world>*{position:absolute;inset:0;width:100%;height:100%}
+.world text{font-family:var(--water);font-style:italic}
+.cones{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cones polygon{fill:#fff;opacity:.5}
+.stop{position:absolute;left:var(--l);top:var(--t);width:var(--w);will-change:transform}
+
+/* sheet furniture */
+.bar{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1.5px solid var(--ink);padding:0 20px;height:52px;font-weight:700;font-size:17px}
+.bar a{text-decoration:none}.bar a:hover{text-decoration:underline}
+.bar nav{display:flex;gap:24px}.bar button{all:unset;cursor:pointer}.bar button:hover{text-decoration:underline}.bar button:focus-visible{outline:3px solid var(--road);outline-offset:3px}
+.bar [aria-current=true]{color:var(--road)}
+.profile{position:absolute;inset:auto 0 0;height:92px;background:#fff;border-top:1.5px solid var(--ink);z-index:4}
+.profile svg{position:absolute;left:0;bottom:0;width:100%;height:78px;display:block}
+.profile img{position:absolute;width:64px;bottom:0;left:0;transform-origin:50% 100%;will-change:transform;margin-left:-32px}
+.profile span{position:absolute;top:8px;font-size:15px;font-weight:600}
+.profile span:first-of-type{left:20px}.profile span:last-of-type{right:20px;text-align:right}
+
+/* open water */
+.s0{--l:max(20px,5vw);--t:46svh;--w:min(560px,100vw - 40px);color:#fff}
+.s0 p{font-size:clamp(21px,1.9vw,28px);line-height:1.34;font-weight:500;text-wrap:pretty}
+.s0 .links{margin-top:20px}
+/* insets: pictures set into the map with a neatline */
+.inset{background:#fff;padding:10px;outline:1.5px solid var(--ink);outline-offset:-5px;box-shadow:0 26px 50px -18px #0e262299}
+.inset a{display:block}
+.cap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 34px;padding:14px 12px 10px;align-items:start}
+h2{font:800 clamp(30px,2.9vw,44px)/1 var(--sans);letter-spacing:-.025em}
+.cap h2{max-width:8em}
+.cap p{font-size:18px;line-height:1.38}.cap small{display:block;font-size:16px;margin:6px 0 8px;color:#3d5a54}
+.s1{--l:36vw;--t:calc(52px + 5svh);--w:min(56vw,calc((100svh - 330px)*1.78))}
+.s2{--l:6vw;--t:calc(52px + 4svh);--w:88vw;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4vw;align-items:center}
+.towers{display:flex;align-items:flex-end;justify-content:center;height:calc(100svh - 215px)}
+.towers img{height:var(--h);width:auto;filter:drop-shadow(38px 16px 10px #0e262266);margin-inline:-1.2%}
+.s2 .note{background:#fff;padding:20px 24px;outline:1.5px solid var(--ink);outline-offset:-5px}
+.s2 .note p{margin-top:12px}.s2 small{display:block;font-size:16px;margin:8px 0 10px;color:#3d5a54}
+.s3{--l:4vw;--t:calc(52px + 3svh);--w:92vw;height:calc(100svh - 52px - 92px - 5svh)}
+.s3 h2{position:absolute;left:0;top:0;background:#fff;padding:12px 16px 8px;outline:1.5px solid var(--ink);outline-offset:-4px}
+.s3 li{position:absolute;left:var(--x);top:var(--y);width:290px;padding-left:28px;font-size:16.5px;line-height:1.32;text-shadow:0 0 5px #dff0d6,0 0 5px #dff0d6,0 0 10px #dff0d6}
+.s3 li:before{content:"";position:absolute;left:0;top:4px;width:17px;height:17px;border:3px solid var(--ink);background:#fff;border-radius:50%;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 9px var(--road)}
+.s3 li.priv:before{box-shadow:none}
+.s3 b{display:block;font-size:24px;font-weight:800;line-height:1.1;letter-spacing:-.02em}.s3 a{text-decoration:none;display:block}.s3 a:hover b{text-decoration:underline}
+.s4{--l:5vw;--t:calc(52px + 4svh);--w:min(74vw,calc((100svh - 400px)*3.1))}
+.pic{position:relative;aspect-ratio:3840/1170}
+.pic .scene{position:absolute;inset:0;overflow:hidden}
+.pic .scene img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none}
+.pic .out{position:absolute;left:25%;top:70.09%;width:18.75%;filter:drop-shadow(12px 14px 8px #0e262280);max-width:none}
+.s4 .cap{padding-left:46%;grid-template-columns:minmax(0,1fr);padding-top:18px;padding-bottom:16px}
+.s4 .cap h2{max-width:none;font-size:clamp(32px,3.4vw,54px)}
+
+/* the sheet's margin */
+.margin{border-top:1.5px solid var(--ink);position:relative;z-index:6;background:#fff;padding:clamp(44px,6vw,90px) max(20px,5vw) 26px}
+.margin .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 6vw}
+.margin h2{font-size:clamp(36px,4.4vw,66px);margin-bottom:22px}
+.margin li{margin-bottom:20px}.margin li a{font-size:23px;font-weight:700;line-height:1.2}
+.mail{font-size:clamp(21px,2.5vw,36px);font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere;color:var(--road)}
+.copy{font:700 16px var(--sans);border:1.5px solid var(--ink);background:#fff;color:var(--ink);min-height:44px;padding:9px 18px;margin:16px 0 22px;cursor:pointer;display:block}.copy:hover{background:var(--ink);color:#fff}
+.credit{margin-top:clamp(40px,5vw,70px);padding-top:16px;border-top:1.5px solid var(--ink);font-size:14.5px;line-height:1.45;color:#3d5a54;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 5vw}
+
+@media(max-width:820px){
+  .bar{padding:0 16px;font-size:16px}.bar .hide{display:none}.bar nav{gap:18px}
+  .s0{--t:auto;top:auto;bottom:120px;--l:20px}.s0 p{font-size:20px}
+  .cap{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 8px 8px}.cap p{font-size:17px}
+  .s1{--l:14px;--t:74px;--w:calc(100vw - 28px)}
+  .s2{--l:14px;--t:66px;--w:calc(100vw - 28px);grid-template-columns:minmax(0,1fr);gap:12px}
+  .towers{height:min(44svh,390px)}.s2 .note{padding:16px 18px}.s2 .note p{font-size:17px;margin-top:8px}
+  .s3{--l:14px;--t:66px;--w:calc(100vw - 28px);height:auto;background:#fffffff2;padding:14px 16px 6px;outline:1.5px solid var(--ink);outline-offset:-4px}
+  .s3 h2{position:static;padding:0;outline:0;background:none;font-size:27px;margin-bottom:8px}
+  .s3 li{position:relative;left:0;top:0;width:auto;font-size:15px;line-height:1.26;margin-bottom:9px;padding-left:24px;text-shadow:none}.s3 b{font-size:18px}.s3 li:before{top:1px;width:14px;height:14px}
+  .s4{--l:14px;--t:78px;--w:calc(100vw - 28px)}
+  .pic{aspect-ratio:1/1.02}.pic .scene img{width:270%;left:-58%}.pic .out{width:50.6%;left:9.5%;top:63.4%}
+  .s4 .cap{padding:27% 8px 10px}
+  .margin .g,.credit{grid-template-columns:minmax(0,1fr)}
+  .profile span:first-of-type{left:14px}.profile span:last-of-type{right:14px}
+}
+</style>
+</head>
+<body>
+<section class="ride" aria-label="Projects, laid out along a road from the Adriatic to Krujë">
+  <div class="stage">
+    <div class="world" aria-hidden="true">
+      <img src="../assets/relief.webp" alt=""><img src="../assets/contours.svg" alt="">
+      <svg viewBox="0 0 4800 2500">
+        <defs><path id="bay" d="M30 1130C260 980 560 1010 860 1230"/><path id="bay2" d="M95 1310C300 1190 520 1190 800 1360"/></defs>
+        <g fill="#d9f2ee"><text font-size="176" letter-spacing="26" id="name1"><textPath href="#bay">Visar</textPath></text><text font-size="176" letter-spacing="14"><textPath href="#bay2">Mullaj</textPath></text></g>
+        <g fill="#8fd0cd" font-size="42" letter-spacing="9"><text x="560" y="250" fill="#10403c" transform="rotate(12 560 250)">Cape of Rodon</text><text x="1720" y="100" >Adriatic Sea</text></g>
+        <path id="casing" d="M860 1480C1050 1500 1200 1640 1420 1590S1700 1480 1850 1560S2250 1800 2420 1560S2500 1180 2760 1240S2960 1620 3000 1860S3260 2060 3460 1900S3640 1700 3700 1600S3840 1560 3880 1480S3900 1360 4010 1370S4060 1250 4137 1241" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round"/>
+        <path d="M860 1480C1050 1500 1200 1640 1420 1590S1700 1480 1850 1560S2250 1800 2420 1560S2500 1180 2760 1240S2960 1620 3000 1860S3260 2060 3460 1900S3640 1700 3700 1600S3840 1560 3880 1480S3900 1360 4010 1370S4060 1250 4137 1241" fill="none" stroke="#0e2622" stroke-width="3" stroke-dasharray="14 12"/>
+        <path id="road" d="M860 1480C1050 1500 1200 1640 1420 1590S1700 1480 1850 1560S2250 1800 2420 1560S2500 1180 2760 1240S2960 1620 3000 1860S3260 2060 3460 1900S3640 1700 3700 1600S3840 1560 3880 1480S3900 1360 4010 1370S4060 1250 4137 1241" fill="none" stroke="#d3122f" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/>
+        <g id="dots" fill="#fff" stroke="#d3122f" stroke-width="8"></g>
+        <text x="4172" y="1300" font-size="64" fill="#0e2622" style="font-style:normal;font-family:Overpass;font-weight:800;paint-order:stroke" stroke="#f6f1d8" stroke-width="12">Krujë</text>
+      </svg>
+    </div>
+    <svg class="cones" aria-hidden="true"></svg>
+
+    <header class="stop s0" data-m="860,1480" data-at="0.0" data-f=".6,.72" data-ph=".62,.38">
+      <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Visar Mullaj</h1>
+      <p>Electrical Engineering student at the Polytechnic University of Tirana. I build web apps, mobile apps, and the occasional 3D world.</p>
+      <div class="links"><a href="mailto:visarmullaj07@gmail.com">Email</a><a href="https://github.com/mvisi">GitHub</a><a href="https://www.linkedin.com/in/visar-mullaj/">LinkedIn</a></div>
+    </header>
+    <article class="stop s1" data-m="1420,1590" data-at="0.1281" data-f=".19,.66" data-ph=".5,.8" data-cone>
+      <div class="inset"><a href="https://rankedleagues.com/"><img src="../assets/ranked.webp" width="1276" height="718" alt="The Ranked Leagues home page, with example standings"></a>
+      <div class="cap"><h2>MC Ranked Leagues</h2><div><p>Live standings, match history, and player stats for a Minecraft speedrunning league of 1,300 players.</p><small>Built with Astro, React and Convex</small><div class="links"><a href="https://rankedleagues.com/">Visit the league</a><a href="https://github.com/mvisi/mscl-website">Source</a></div></div></div></div>
+    </article>
+    <article class="stop s2" data-m="2420,1560" data-at="0.3686" data-f=".5,.83" data-ph=".5,.86">
+      <div class="towers"><img style="--h:78%" src="../assets/phone-stats.webp" alt="Statistics screen"><img style="--h:97%;position:relative;z-index:2" src="../assets/phone-mistakes.webp" alt="Mistakes screen, listing questions to retry"><img style="--h:84%" src="../assets/phone-bank.webp" alt="Question bank screen, sorted by subject"></div>
+      <div class="note"><h2>Mjeksia Online</h2><p>Offline Android app for the Albanian medical state exam, with the full 3,000-question bank and mock tests.</p><small>Built with Expo, React Native and SQLite</small><div class="links"><a href="https://mvisi.dev/blog/mjeksiaonlinedetails/">Read the write-up</a><a href="https://github.com/mvisi/mjeksia-online">Source</a></div></div>
+    </article>
+    <section class="stop s3" data-m="3000,1860" data-at="0.6457" data-f=".47,.5" data-ph=".5,.9">
+      <h2>More projects</h2>
+      <ul>
+        <li style="--x:4%;--y:25%"><a href="https://mcsr-browser.pages.dev/"><b>Seed Explorer</b>Minecraft world generation ported to Rust and WebAssembly, to explore MCSR Ranked seeds and replays in 3D in the browser.</a></li>
+        <li style="--x:27%;--y:9%"><a href="https://mcsrranked-sdk.mvisi.dev/"><b>mcsrranked-sdk</b>Typed TypeScript client for the MCSR Ranked API, on npm.</a></li>
+        <li style="--x:53%;--y:3%"><a href="https://mvisi.dev/matura-nota/"><b>Matura Nota</b>Instant search through national exam results for 25,000 Albanian students.</a></li>
+        <li class="priv" style="--x:78%;--y:15%"><b>Finelist</b>Offline Android app for tracking and ranking the shows and films you watch.</li>
+        <li class="priv" style="--x:10%;--y:68%"><b>Travel Map</b>Offline Android map of the places you've been, drawn with Skia.</li>
+        <li style="--x:35%;--y:80%"><a href="https://github.com/mvisi/mcsr-ranked-app"><b>MCSR Ranked Mobile</b>Android app for MCSR Ranked, built with Expo.</a></li>
+        <li style="--x:56%;--y:36%"><a href="https://hangman-ranked.vercel.app/"><b>Hangman Ranked</b>Real-time multiplayer Hangman with matchmaking and Elo.</a></li>
+        <li style="--x:77%;--y:57%"><a href="https://github.com/mvisi/spottoyt"><b>SpottoYT</b>Moves Spotify playlists to YouTube Music, matching 96% of songs.</a></li>
+      </ul>
+    </section>
+    <article class="stop s4" data-m="4137,1241" data-at="1" data-f=".62,.8" data-ph=".5,.84">
+      <div class="inset"><div class="pic"><div class="scene"><img src="../assets/render-2560.webp" alt="Skanderbeg on horseback among green hills with Krujë's castle in the haze, rendered in the game"></div><img class="out" src="../assets/rider.webp" alt=""></div>
+      <div class="cap"><h2>Skanderbeg at Krujë</h2><div><p>Ride Skanderbeg's horse across 20 km of 1443 Albania, from the walls of Krujë to the Adriatic shore.</p><small>Built with three.js and JavaScript</small><div class="links"><a href="https://skanderbeg.pages.dev/">Play it in the browser</a></div></div></div></div>
+    </article>
+
+    <div class="bar"><a href="#top">Visar Mullaj</a><nav aria-label="Main"><button data-go="1" class="hide">Leagues</button><button data-go="2" class="hide">Mjeksia</button><button data-go="3" class="hide">More</button><button data-go="4">Skanderbeg</button><a href="#writing">Blog</a><a href="https://mvisi.dev/resume.pdf">Resume</a></nav></div>
+    <div class="profile" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><defs><clipPath id="done"><rect width="0" height="100"/></clipPath></defs><path d="M0 100L0 99.9L6 99.9L12 99.9L19 99.8L25 99.8L31 99.8L37 99.7L44 99.6L50 99.5L56 99.4L62 99.3L69 99.1L75 99.0L81 98.8L88 98.5L94 98.3L100 98.0L106 97.7L112 97.4L119 97.0L125 96.5L131 96.0L137 95.1L144 94.1L150 93.1L156 92.3L162 91.3L169 90.9L175 90.7L181 90.8L188 90.3L194 89.0L200 86.7L206 85.1L212 84.0L219 83.9L225 85.1L231 87.5L238 88.9L244 89.8L250 90.3L256 90.2L262 89.2L269 88.6L275 88.3L281 87.8L288 87.1L294 86.8L300 85.4L306 83.0L312 80.4L319 78.2L325 76.4L331 76.8L338 79.4L344 83.5L350 88.0L356 92.5L362 95.5L369 97.1L375 97.8L381 98.0L387 98.0L394 98.1L400 98.1L406 98.1L412 98.2L419 98.2L425 98.3L431 98.3L438 98.2L444 98.2L450 98.1L456 98.1L462 98.0L469 98.0L475 97.9L481 97.9L488 97.9L494 97.9L500 97.8L506 97.8L513 97.7L519 97.5L525 97.3L531 97.2L538 97.1L544 97.0L550 97.0L556 96.9L562 96.8L569 96.8L575 96.7L581 96.7L588 96.7L594 96.6L600 96.6L606 96.6L612 96.5L619 96.5L625 96.4L631 96.4L638 96.3L644 96.3L650 96.2L656 96.1L662 96.1L669 96.1L675 96.1L681 96.1L687 96.1L694 96.0L700 95.8L706 95.6L712 95.4L719 95.1L725 94.8L731 94.6L737 94.3L744 94.0L750 93.8L756 93.6L762 93.5L769 93.2L775 92.6L781 91.5L788 90.4L794 89.4L800 88.4L806 87.6L812 87.1L819 86.7L825 86.1L831 85.6L838 85.1L844 84.9L850 84.8L856 84.5L862 83.8L869 82.5L875 80.2L881 76.4L888 71.5L894 66.5L900 61.5L906 56.1L912 50.6L919 45.7L925 41.0L931 37.4L938 35.3L944 35.4L950 36.9L956 38.2L962 38.3L969 36.6L975 33.0L981 28.0L987 21.5L994 15.9L1000 12.0L1000 100Z" fill="#cfe3c6"/><path d="M0 100L0 99.9L6 99.9L12 99.9L19 99.8L25 99.8L31 99.8L37 99.7L44 99.6L50 99.5L56 99.4L62 99.3L69 99.1L75 99.0L81 98.8L88 98.5L94 98.3L100 98.0L106 97.7L112 97.4L119 97.0L125 96.5L131 96.0L137 95.1L144 94.1L150 93.1L156 92.3L162 91.3L169 90.9L175 90.7L181 90.8L188 90.3L194 89.0L200 86.7L206 85.1L212 84.0L219 83.9L225 85.1L231 87.5L238 88.9L244 89.8L250 90.3L256 90.2L262 89.2L269 88.6L275 88.3L281 87.8L288 87.1L294 86.8L300 85.4L306 83.0L312 80.4L319 78.2L325 76.4L331 76.8L338 79.4L344 83.5L350 88.0L356 92.5L362 95.5L369 97.1L375 97.8L381 98.0L387 98.0L394 98.1L400 98.1L406 98.1L412 98.2L419 98.2L425 98.3L431 98.3L438 98.2L444 98.2L450 98.1L456 98.1L462 98.0L469 98.0L475 97.9L481 97.9L488 97.9L494 97.9L500 97.8L506 97.8L513 97.7L519 97.5L525 97.3L531 97.2L538 97.1L544 97.0L550 97.0L556 96.9L562 96.8L569 96.8L575 96.7L581 96.7L588 96.7L594 96.6L600 96.6L606 96.6L612 96.5L619 96.5L625 96.4L631 96.4L638 96.3L644 96.3L650 96.2L656 96.1L662 96.1L669 96.1L675 96.1L681 96.1L687 96.1L694 96.0L700 95.8L706 95.6L712 95.4L719 95.1L725 94.8L731 94.6L737 94.3L744 94.0L750 93.8L756 93.6L762 93.5L769 93.2L775 92.6L781 91.5L788 90.4L794 89.4L800 88.4L806 87.6L812 87.1L819 86.7L825 86.1L831 85.6L838 85.1L844 84.9L850 84.8L856 84.5L862 83.8L869 82.5L875 80.2L881 76.4L888 71.5L894 66.5L900 61.5L906 56.1L912 50.6L919 45.7L925 41.0L931 37.4L938 35.3L944 35.4L950 36.9L956 38.2L962 38.3L969 36.6L975 33.0L981 28.0L987 21.5L994 15.9L1000 12.0L1000 100Z" fill="#d3122f" clip-path="url(#done)"/></svg><img src="../assets/rider.webp" alt=""><span>Adriatic, sea level</span><span>Krujë, 490 m</span></div>
+  </div>
+</section>
+<section class="margin">
+  <div class="g">
+    <div id="writing"><h2>Writing</h2><ul>
+      <li><a href="https://mvisi.dev/blog/mjeksiaonlinedetails/">How I Built Mjeksia Online</a><br>May 5, 2026. An Android app that helps medical students in Albania prepare for exams.</li>
+      <li><a href="https://mvisi.dev/blog/hangmanrankeddetails/">How I made a ranked game from scratch!</a><br>October 22, 2025. Hangman Ranked, a revamp of a game we all know.</li></ul></div>
+    <div id="contact"><h2>Contact</h2><p style="font-size:21px;margin-bottom:10px">Open to internships and freelance work.</p><a class="mail" href="mailto:visarmullaj07@gmail.com">visarmullaj07@gmail.com</a><button class="copy" type="button">Copy address</button>
+    <div class="links"><a href="https://github.com/mvisi">GitHub</a><a href="https://www.linkedin.com/in/visar-mullaj/">LinkedIn</a><a href="https://mvisi.dev/resume.pdf">Resume</a><a href="https://mvisi.dev/rss.xml">RSS</a></div></div>
+  </div>
+  <footer class="credit"><span>© 2026 Visar Mullaj</span><span>The hills are the elevation grid from Skanderbeg at Krujë; the road is drawn for this page. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</span></footer>
+</section>
+<script>
+const $=s=>document.querySelector(s),ride=$('.ride'),world=$('.world'),road=$('#road'),cones=$('.cones'),rider=$('.profile img'),done=$('#done rect');
+const E=[0.1,0.1,0.1,0.2,0.2,0.2,0.3,0.4,0.5,0.6,0.7,0.9,1.0,1.2,1.5,1.7,2.0,2.3,2.6,3.0,3.5,4.0,4.9,5.9,6.9,7.7,8.7,9.1,9.3,9.2,9.7,11.0,13.3,14.9,16.0,16.1,14.9,12.5,11.1,10.2,9.7,9.8,10.8,11.4,11.7,12.2,12.9,13.2,14.6,17.0,19.6,21.8,23.6,23.2,20.6,16.5,12.0,7.5,4.5,2.9,2.2,2.0,2.0,1.9,1.9,1.9,1.8,1.8,1.7,1.7,1.8,1.8,1.9,1.9,2.0,2.0,2.1,2.1,2.1,2.1,2.2,2.2,2.3,2.5,2.7,2.8,2.9,3.0,3.0,3.1,3.2,3.2,3.3,3.3,3.3,3.4,3.4,3.4,3.5,3.5,3.6,3.6,3.7,3.7,3.8,3.9,3.9,3.9,3.9,3.9,3.9,4.0,4.2,4.4,4.6,4.9,5.2,5.4,5.7,6.0,6.2,6.4,6.5,6.8,7.4,8.5,9.6,10.6,11.6,12.4,12.9,13.3,13.9,14.4,14.9,15.1,15.2,15.5,16.2,17.5,19.8,23.6,28.5,33.5,38.5,43.9,49.4,54.3,59.0,62.6,64.7,64.6,63.1,61.8,61.7,63.4,67.0,72.0,78.5,84.1,88.0],nums=s=>s.split(',').map(Number);
+const stops=[...document.querySelectorAll('.stop')].map(el=>({el,m:nums(el.dataset.m),at:+el.dataset.at,f:nums(el.dataset.f),ph:nums(el.dataset.ph),cone:'cone'in el.dataset}));
+$('#dots').innerHTML=stops.map(s=>`<circle cx="${s.m[0]}" cy="${s.m[1]}" r="17"/>`).join('');
+const mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*t*(t*(t*6-15)+10),HOLD=.44;
+let W,H,base,phone;
+function measure(){W=innerWidth;H=$('.stage').clientHeight;phone=W<=820;base=phone?.62:Math.max(1,W/1440)}
+function draw(){
+  const r=ride.getBoundingClientRect(),n=stops.length-1,p=Math.min(1,Math.max(0,-r.top/(r.height-H)));
+  // Each stop holds still for a while, then the camera flies to the next one.
+  const q=p*(n+HOLD),i=Math.min(n,Math.floor(q)),u=i===n?0:Math.max(0,(q-i-HOLD)/(1-HOLD)),t=ease(u),a=stops[i],b=stops[Math.min(n,i+1)];
+  const s=base*(1-.24*Math.sin(Math.PI*t));
+  const cam=o=>{const f=phone?o.ph:o.f;return[o.m[0]-(f[0]-.5)*W/base,o.m[1]-(f[1]-.5)*H/base]};
+  const ca=cam(a),cb=cam(b),x=mix(ca[0],cb[0],t),y=mix(ca[1],cb[1],t);
+  world.style.transform=`translate(${W/2-x*s}px,${H/2-y*s}px) scale(${s})`;
+  let shapes='';
+  stops.forEach((o,k)=>{
+    const f=phone?o.ph:o.f,mx=(o.m[0]-x)*s+W/2,my=(o.m[1]-y)*s+H/2,dx=mx-f[0]*W,dy=my-f[1]*H,near=Math.abs(dx)<W*1.4&&Math.abs(dy)<H*1.6;
+    o.el.style.visibility=near?'visible':'hidden';
+    if(!near)return;
+    o.el.style.transform=`translate(${dx}px,${dy}px)`;
+    if(o.cone){const c=o.el.firstElementChild.getBoundingClientRect(),st=$('.stage').getBoundingClientRect().top;
+      shapes+=phone?`<polygon points="${mx},${my} ${c.left+20},${c.bottom-st-4} ${c.right-20},${c.bottom-st-4}"/>`:`<polygon points="${mx},${my} ${c.left+4},${c.top-st+8} ${c.left+4},${c.bottom-st-8}"/>`}
+  });
+  cones.innerHTML=shapes;
+  const d=mix(a.at,b.at,t);road.style.strokeDashoffset=1-d;
+  const e=d*160,j=Math.min(159,Math.floor(e)),h=mix(E[j],E[j+1],e-j),slope=Math.atan2((E[j+1]-E[j])*.78,W/160);
+  rider.style.transform=`translate(${Math.min(W-34,Math.max(34,d*W))}px,${-h*.78+5}px) rotate(${-slope*.6}rad)`;
+  done.setAttribute('width',d*1000);
+  const now=t>.5?i+1:i;document.querySelectorAll('[data-go]').forEach(z=>z.setAttribute('aria-current',+z.dataset.go===now));
+}
+let queued=0;const tick=()=>{queued||=requestAnimationFrame(()=>{queued=0;draw()})};
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{measure();draw()});measure();draw();
+const go=k=>{const n=stops.length-1,p=(k+HOLD*.45)/(n+HOLD);scrollTo({top:ride.offsetTop+p*(ride.offsetHeight-H),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+// Tabbing into a stop brings the camera to it.
+stops.forEach((o,k)=>o.el.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){$('.stage').scrollTop=0;go(k)}}));
+$('.copy').onclick=e=>navigator.clipboard.writeText('visarmullaj07@gmail.com').then(()=>{e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy address',1600)},()=>{e.target.textContent='Select the address to copy it'});
+</script>
+</body>
+</html>
