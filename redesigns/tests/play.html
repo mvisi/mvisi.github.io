@@ -8,15 +8,14 @@
 const [w,h,s,touch,until,opts='']=location.hash.slice(1).split(';'),log=document.getElementById('log'),out=[];
 const opt=Object.fromEntries(opts.split(',').filter(Boolean).map(o=>o.split('=')).map(([k,v])=>[k,v??true]));
 async function one(u,i){
+  localStorage.setItem('fallen-star',JSON.stringify({done:!!opt.done,best:0,ch:+(opt.ch??0)}));
   const d=document.createElement('div'),f=document.createElement('iframe');d.ariaHidden=true;
   d.style.cssText=`width:${w*s}px;height:${h*s}px;--r:${w<600?20:4}px`;f.width=w;f.height=h;f.style.transform=`scale(${s})`;f.src='../6-fallen-star/index.html';d.append(f);document.body.append(d);
   await new Promise(r=>f.onload=r);const win=f.contentWindow,doc=win.document;await doc.fonts.ready;doc.body.ariaHidden=true;
   const st=doc.createElement('style');st.textContent='::-webkit-scrollbar{display:none}';doc.head.append(st);
   if(touch)doc.body.classList.add('touch');
   await Promise.all([...doc.images].map(m=>(m.loading='eager',m.decode().catch(()=>{}))));
-  win.localStorage.setItem('fallen-star',JSON.stringify({done:!!opt.done,ch:+(opt.ch??0)}));
   await new Promise(r=>setTimeout(r,60));
-  if(opt.ch||opt.done){f.contentWindow.location.reload();await new Promise(r=>f.onload=r);if(touch)win.document.body.classList.add('touch');win.document.head.append(st.cloneNode(true));win.document.body.ariaHidden=true;await win.document.fonts.ready}
   const g=win.fallenStar,D=win.document;g.manual=true;
   if(opt.scroll)win.scrollTo({top:+opt.scroll,behavior:'instant'});
   if(u==='quiet')return;
