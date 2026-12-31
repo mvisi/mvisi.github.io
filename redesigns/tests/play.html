@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8"><title>Play-through</title>
+<!-- play.html#width;height;scale;touch|;until,until,…;options   until: seconds, or "ch3+1.5", "ride+4", "caught+.6", "win+2.6", "quiet"  -->
+<style>body{margin:0;background:#fff;color:#111;font:13px/1.5 monospace;display:flex;flex-wrap:wrap;gap:14px;padding:14px;justify-content:center;align-content:flex-start}div{overflow:hidden;border-radius:var(--r);box-shadow:0 0 0 1px #0003}iframe{border:0;transform-origin:0 0;display:block}pre{width:100%;margin:0;white-space:pre-wrap}</style>
+<pre id="log">…</pre>
+<script src="bot.js"></script>
+<script>
+const [w,h,s,touch,until,opts='']=location.hash.slice(1).split(';'),log=document.getElementById('log'),out=[];
+const opt=Object.fromEntries(opts.split(',').filter(Boolean).map(o=>o.split('=')).map(([k,v])=>[k,v??true]));
+async function one(u,i){
+  const d=document.createElement('div'),f=document.createElement('iframe');d.ariaHidden=true;
+  d.style.cssText=`width:${w*s}px;height:${h*s}px;--r:${w<600?20:4}px`;f.width=w;f.height=h;f.style.transform=`scale(${s})`;f.src='../6-fallen-star/index.html';d.append(f);document.body.append(d);
+  await new Promise(r=>f.onload=r);const win=f.contentWindow,doc=win.document;await doc.fonts.ready;doc.body.ariaHidden=true;
+  const st=doc.createElement('style');st.textContent='::-webkit-scrollbar{display:none}';doc.head.append(st);
+  if(touch)doc.body.classList.add('touch');
+  await Promise.all([...doc.images].map(m=>(m.loading='eager',m.decode().catch(()=>{}))));
+  win.localStorage.setItem('fallen-star',JSON.stringify({done:!!opt.done,ch:+(opt.ch??0)}));
+  await new Promise(r=>setTimeout(r,60));
+  if(opt.ch||opt.done){f.contentWindow.location.reload();await new Promise(r=>f.onload=r);if(touch)win.document.body.classList.add('touch');win.document.head.append(st.cloneNode(true));win.document.body.ariaHidden=true;await win.document.fonts.ready}
+  const g=win.fallenStar,D=win.document;g.manual=true;
+  if(opt.scroll)win.scrollTo({top:+opt.scroll,behavior:'instant'});
+  if(u==='quiet')return;
+  const before=win.scrollY;
+  g.start();const play=bot(g,opt),marks=[],seen={};let t=0,why='',stuckAt=0,lastCh=-1,prev='',errs='';
+  const [name,plus]=u.split('+'),num=parseFloat(u);
+  let hit=-1;const LIM=+(opt.limit??240);let jumps=0,maxCam=0;
+  for(;t<LIM;t+=1/120){
+    const S=g.state.S,m=g.state.mode;if(!S)break;
+    const tag=m==='play'?'ch'+S.ch:m;
+    if(tag!==prev){marks.push(tag+'@'+t.toFixed(1));prev=tag;if(!(tag in seen))seen[tag]=t}
+    if(S.awake&&!('chase' in seen))seen.chase=t;if(S.copied&&!('copied' in seen))seen.copied=t;if(S.posts&&!('posts' in seen))seen.posts=t;if(S.lift?.go&&!('lift' in seen))seen.lift=t;
+    if(!isNaN(num)?t>=num:name in seen&&t>=seen[name]+(+plus||0))break;
+    if(m==='win'&&S.w.t>7)break;
+    if(Math.round(t*120)%2===0){why=play(D);if(why==='stuck'){if(++stuckAt>240){errs='STUCK on '+S.k+' y='+S.y+' ch'+S.ch;break}}else stuckAt=0}
+    try{g.step(1/120)}catch(e){errs=e.stack;break}
+  }
+  g.render();const q=g.state;
+  if(opt.exit&&q.S){g.exit(true);const a=win.scrollY;errs+=` exit: scroll ${before}→${a}, layer ${D.querySelector('.layer').childElementCount}, copy "${D.querySelector('#copy').textContent}", class "${D.documentElement.className}"`}
+  out[i]=`${w}x${h} ${u}: ${marks.join(' ')} | t=${t.toFixed(1)} ${why} ${errs}`+(q.S?` | hurts ${q.S.hurts} caught ${q.S.caught} touched ${q.S.touched.size}/${q.P.filter(p=>p.text).length} hud "${D.querySelector('.hud p').textContent}"`:'');log.textContent=out.filter(Boolean).join('\n');
+}
+(async()=>{let i=0;for(const u of until.split(','))await one(u,i++);log.textContent+='\nEND'})();
+addEventListener('hashchange',()=>location.reload());
+</script>
