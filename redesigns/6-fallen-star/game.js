@@ -244,6 +244,11 @@
     }
     // All posts has posts.
     const allPosts = at($("#all-posts")), bottomRow = $("#more li:last-child"), rowY = Math.max(...P.filter((p) => bottomRow.contains(p.el)).map((p) => p.y));
+    // On phones no line of text reaches across to All posts.
+    if (vw < 640) {
+      const h2 = at($("#writing h2")), room = allPosts.x1 - h2.x2, n = Math.round(room / 105);
+      for (let i = 0; i < n; i++) { const x = h2.x2 + (room / n) * (i + 0.5) - 27; P.push({ k: "d2." + i, x1: x, x2: x + 60, y: h2.y - (i % 2 ? 6 : 16), dust: true }); }
+    }
     if (S.posts) {
       const n = Math.max(2, Math.ceil((allPosts.y - rowY) / 72) - 1), base = allPosts.y + 14;
       for (let i = 1; i <= n; i++) {
