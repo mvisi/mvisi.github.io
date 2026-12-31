@@ -286,6 +286,7 @@
       if (S.ch > 4) S.lift.y = m.t - 14;
       const p = { k: "lift", x1: m.l + 20, x2: m.r - 20, y: S.lift.y, made: true, lift: true };
       p.node = put("lift", p.x1, 0, W - 40);
+      p.node.style.transform = `translateY(${p.y}px)`;
       P.push(p);
       S.lift.p = p;
     } else S.lift = null;
@@ -353,7 +354,7 @@
     hud.classList.remove("off"); pads.classList.remove("off");
     hud.inert = pads.inert = false;
     again.hidden = true; leave.textContent = "Leave";
-    say("…");
+    say("");
     slots();
     hud.focus({ preventScroll: true });
     fade = 1; front = 0;
@@ -714,7 +715,7 @@
     for (const w of S.words) { w.t += dt; w.y -= 22 * dt; }
     S.words = S.words.filter((w) => w.t < 1.2);
     if (mode !== "exit") {
-      const max = Math.max(0, docH - vh), low = touch() ? 0.55 : 0.6;
+      const max = Math.max(0, world.offsetHeight - vh), low = touch() ? 0.55 : 0.6;
       let aim = S.y - vh * low, rate = 5;
       if (mode === "ride") aim = (shots.skanderbeg.t + shots.skanderbeg.b) / 2 - vh / 2;
       if (mode === "fall") rate = 14;

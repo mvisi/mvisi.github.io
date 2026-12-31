@@ -1,6 +1,11 @@
 // Plays 6-fallen-star through its real key inputs, one step at a time.
 function bot(g, opt = {}) {
-  const keys = g.keys, press = (o) => { for (const k in keys) keys[k] = !!o[k]; };
+  const keys = g.keys, press = (o) => {
+    for (const k in keys) {
+      if (!opt.pads) keys[k] = !!o[k];
+      else if (keys[k] !== !!o[k]) opt.doc.querySelector(`.pads [data-key=${k}]`).dispatchEvent(new opt.win.PointerEvent(o[k] ? "pointerdown" : "pointerup", { bubbles: true, pointerId: 5, pointerType: "touch" }));
+    }
+  };
   let plan = null, wrong = opt.wrong ?? false, wait = 0;
   const gap = (p, q) => Math.max(q.x1 - p.x2, p.x1 - q.x2, 0);
   function path(s, goal) {
@@ -25,7 +30,7 @@ function bot(g, opt = {}) {
     if (way.length === 1) { if (x === undefined) { press({}); return true; } press(steer(s, x)); return Math.abs(S.x - x) < 6; }
     const p = way[0], q = way[1], l = Math.max(p.x1, q.x1), r = Math.min(p.x2, q.x2), m = 9;
     let tx = l < r ? Math.min(Math.max(S.x, l + Math.min(m, (r - l) / 2)), r - Math.min(m, (r - l) / 2)) : p.x2 < q.x1 ? p.x2 : p.x1;
-    const land = Math.min(Math.max(tx, q.x1 + m), q.x2 - m), up = q.y < p.y + 3;
+    const land = Math.min(Math.max(tx, q.x1 + m), q.x2 - m), up = q.y < p.y + 3 || gap(p, q) > 0;
     plan = { q, x: l < r ? tx : land, up };
     if (Math.abs(S.x - tx) > 5) { press(steer(s, tx)); return false; }
     if (Math.abs(S.vx) > 60 && l < r) { press({}); return false; }

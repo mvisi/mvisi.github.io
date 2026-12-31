@@ -114,6 +114,7 @@ footer { margin-top: 6rem; display: flex; flex-wrap: wrap; align-items: baseline
 /* The game */
 html.playing { scroll-behavior: auto; overscroll-behavior: none; }
 html.playing body { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html.playing body.touch .world { padding-bottom: 6.5rem; } /* Keeps the footer clear of the buttons. */
 .over { position: fixed; left: 0; top: 0; pointer-events: none; }
 .over.dark { z-index: 5; image-rendering: pixelated; }
 .over.fx { z-index: 6; }
