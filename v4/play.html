@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><title>Play-through</title>
+<style>body{margin:0;background:#fff;color:#111;font:12px/1.4 monospace;display:flex;flex-wrap:wrap;gap:14px;padding:14px;align-content:flex-start}div{overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px #0003}iframe{border:0;transform-origin:0 0;display:block}pre{width:100%;margin:0;white-space:pre-wrap}</style>
+<pre id="log">…</pre><script src="bot.js"></script><script>
+let [size,s,until,opts='']=decodeURIComponent(location.hash.slice(1)).split(';'),log=document.getElementById('log'),out=[];
+const base=Object.fromEntries(opts.split(',').filter(Boolean).map(o=>o.split('=')).map(([k,v])=>[k,v??true]));
+if(base.clean){log.hidden=true}
+async function one(wh,u,i){
+  const [w,h]=wh.split('x').map(Number),opt={...base};
+  localStorage.setItem('fallen-star',JSON.stringify({mission:+(opt.m??0),done:!!opt.done}));
+  const d=document.createElement('div'),f=document.createElement('iframe');d.ariaHidden=true;d.style.cssText=`width:${w*s}px;height:${h*s}px`;f.width=w;f.height=h;f.style.transform=`scale(${s})`;f.src=opt.still?'still.html':'index.html';d.append(f);document.body.append(d);
+  await new Promise(r=>f.onload=r);const win=f.contentWindow,doc=win.document;await doc.fonts.ready;
+  const st=doc.createElement('style');st.textContent='::-webkit-scrollbar{display:none}';doc.head.append(st);
+  await Promise.all([...doc.images].map(m=>(m.loading='eager',m.decode().catch(()=>{}))));
+  const star=doc.querySelector('[data-star]');for(let k=0;k<60&&star.hidden;k++)await new Promise(r=>setTimeout(r,50));
+  if(w<700)doc.documentElement.classList.add('touch');
+  if(opt.scroll)win.scrollTo({top:+opt.scroll,behavior:'instant'});
+  if(u==='quiet')return;
+  const before=win.scrollY,raf=win.requestAnimationFrame;let errs='';win.addEventListener('error',e=>errs+=' ERR '+e.message);
+  star.dispatchEvent(new win.PointerEvent('pointerenter'));for(let k=0;k<100&&!win.fallenStar;k++)await new Promise(r=>setTimeout(r,50));
+  win.requestAnimationFrame=()=>0;star.click();await new Promise(r=>setTimeout(r,150));
+  win.Element.prototype.setPointerCapture=()=>{};const g=win.fallenStar,play=bot(g,opt,doc,win),marks=[],seen={};let t=0,why='',stuck=0,prev='',caught=0;
+  const [name,plus]=u.split('+'),num=parseFloat(u);
+  for(;t<240;t+=1/120){
+    const S=g.state.S,m=g.state.mode;if(m==='quiet')break;
+    const tag=m==='play'?'m'+S.mission:m;if(tag!==prev){marks.push(tag+'@'+t.toFixed(1));prev=tag;if(m==='caught'){caught++;opt.wasCaught=1}seen[tag]??=t}
+    if(S.chased)seen.chase??=t;if(S.copied)seen.copied??=t;if(S.posts)seen.posts??=t;
+    if(u!=='all'&&(!isNaN(num)?t>=num:name in seen&&t>=seen[name]+(+plus||0)))break;
+    if(m==='win'&&t>seen.win+7)break;
+    if(Math.round(t*120)%2===0){try{why=play()}catch(e){errs+=e.stack;break}if(why==='stuck'){if(++stuck>240){errs+=' STUCK on '+S.ground?.key+' m'+S.mission;break}}else stuck=0}
+    if(opt.resize&&Math.round(t*120)%840===839){f.width=f.width==w?opt.resize:w;g.build()}
+    try{g.step(1/120)}catch(e){errs+=e.stack;break}
+    if(opt.coined===1){opt.coined=t}
+    if(opt.coined>1&&!opt.rolled&&doc.querySelector('footer p span').getAnimations().length)opt.rolled=t.toFixed(1);
+  }
+  const p0=performance.now();for(let k=0;k<20;k++)g.render();const ms=((performance.now()-p0)/20).toFixed(1);
+  const q=g.state;let tail='';
+  if(opt.exit){doc.querySelector('[data-leave]').click();for(let k=0;k<90;k++)g.step(1/120);tail=` left: scroll ${before}→${win.scrollY} mode ${g.state.mode} class "${doc.documentElement.className}" copy "${doc.querySelector('#contact button').textContent}" star away ${'away' in star.dataset} bar off ${'off' in doc.querySelector('[data-bar]').dataset}`}
+  if(opt.coin)tail+=' coin rolled '+opt.rolled;
+  out[i]=`${wh} ${u}: ${marks.join(' ')} | ${t.toFixed(1)}s ${why}${errs} draw ${ms}ms caught ${caught} steps ${q.S.touched.size} "${doc.querySelector('[data-bar] p').textContent}"${tail}`;log.textContent=out.join('\n');
+}
+(async()=>{let i=0;for(const wh of size.split(','))for(const u of until.split(','))await one(wh,u,i++);document.title='done';out.push('END');log.textContent=out.join('\n')})();
+addEventListener('hashchange',()=>location.reload());
+</script>
