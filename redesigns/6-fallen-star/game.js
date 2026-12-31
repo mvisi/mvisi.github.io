@@ -250,7 +250,7 @@
       for (let i = 0; i < n; i++) { const x = h2.x2 + (room / n) * (i + 0.5) - 27; P.push({ k: "d2." + i, x1: x, x2: x + 60, y: h2.y - (i % 2 ? 6 : 16), dust: true }); }
     }
     if (S.posts) {
-      const n = Math.max(2, Math.ceil((allPosts.y - rowY) / 72) - 1), base = allPosts.y + 14;
+      const n = Math.max(2, Math.ceil((allPosts.y - rowY) / 72) - 1), base = vw < 640 ? allPosts.y - 24 : allPosts.y + 14; // On phones the bars stand above the stepping stones.
       for (let i = 1; i <= n; i++) {
         const y = mix(allPosts.y, rowY, i / (n + 1)), x = allPosts.x1 - 14 - i * 58, el = put("post", x, y, 40, base - y);
         P.push({ k: "post" + i, x1: x, x2: x + 40, y, made: true });

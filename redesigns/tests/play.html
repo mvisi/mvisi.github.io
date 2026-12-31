@@ -14,7 +14,7 @@ async function one(u,i){
   d.style.cssText=`width:${w*s}px;height:${h*s}px;--r:${w<600?20:4}px`;f.width=w;f.height=h;f.style.transform=`scale(${s})`;if(opt.still){const t=await(await fetch('../6-fallen-star/index.html')).text();f.srcdoc=t.replace('<head>','<head><base href="'+new URL('../6-fallen-star/',location.href)+'"><script>const mm=matchMedia.bind(window);window.matchMedia=q=>q.includes("reduced")?{matches:true,addEventListener(){}}:mm(q)<\/script>')}else f.src='../6-fallen-star/index.html';d.append(f);document.body.append(d);
   await new Promise(r=>f.onload=r);const win=f.contentWindow,doc=win.document;await doc.fonts.ready;doc.body.ariaHidden=true;
   const st=doc.createElement('style');st.textContent='::-webkit-scrollbar{display:none}';doc.head.append(st);
-  if(touch)doc.body.classList.add('touch');if(opt.clean)document.body.style.padding='24px',document.body.style.gap='24px',d.style.boxShadow='0 0 0 1px #0003,0 18px 40px -12px #0006',d.style.setProperty('--r',w<600?'26px':'4px');
+  if(touch)doc.body.classList.add('touch');if(opt.film||opt.full)document.body.style.cssText='padding:0;gap:0;overflow:hidden;justify-content:flex-start',d.style.boxShadow='none',d.style.setProperty('--r','0');else if(opt.clean)document.body.style.padding='24px',document.body.style.gap='24px',d.style.boxShadow='0 0 0 1px #0003,0 18px 40px -12px #0006',d.style.setProperty('--r',w<600?'26px':'4px');
   await Promise.all([...doc.images].map(m=>(m.loading='eager',m.decode().catch(()=>{}))));
   await new Promise(r=>setTimeout(r,60));
   const g=win.fallenStar,D=win.document;g.manual=true;
