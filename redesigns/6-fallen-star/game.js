@@ -246,7 +246,7 @@
     const allPosts = at($("#all-posts")), bottomRow = $("#more li:last-child"), rowY = Math.max(...P.filter((p) => bottomRow.contains(p.el)).map((p) => p.y));
     // On phones no line of text reaches across to All posts.
     if (vw < 640) {
-      const h2 = at($("#writing h2")), room = allPosts.x1 - h2.x2, n = Math.round(room / 105);
+      const h2 = at($("#writing h2")), room = allPosts.x1 - h2.x2, n = Math.ceil(room / 110);
       for (let i = 0; i < n; i++) { const x = h2.x2 + (room / n) * (i + 0.5) - 27; P.push({ k: "d2." + i, x1: x, x2: x + 60, y: h2.y - (i % 2 ? 6 : 16), dust: true }); }
     }
     if (S.posts) {
@@ -326,7 +326,7 @@
   const HINTS = ["The RSS link still sends signals upwards.", "Copy is the button beside the email address.", "All posts is on the right, level with Writing.", "", "", "", ""];
 
   // ---------------------------------------------------------------- state
-  let mode = "quiet", S = null, clockT = 0, scale = 1, drop = 0, cam = 0, fade = 0, saved = 0, front = 0, frame = 0, last = 0, seed = 7;
+  let mode = "quiet", S = null, skyLast = -Infinity, clockT = 0, scale = 1, cam = 0, fade = 0, saved = 0, front = 0, frame = 0, last = 0, seed = 7;
   const keys = { left: false, right: false, down: false, jump: false };
   const rand = () => ((seed = (seed * 16807) % 2147483647), seed / 2147483647);
   const time = () => `${Math.floor(S.time / 60)}:${String(Math.floor(S.time % 60)).padStart(2, "0")}`;
@@ -351,7 +351,7 @@
     Object.assign(S, { x: h.x, y: h.y + 9, from: h, to: { x: clamp(to.x1 + 70, to.x1, to.x2 - 10), y: to.y } });
     starButton.classList.add("away");
     for (const el of [dark, fx]) el.hidden = false;
-    hud.classList.remove("off"); pads.classList.remove("off");
+    hud.classList.remove("off", "end"); pads.classList.remove("off");
     hud.inert = pads.inert = false;
     again.hidden = true; leave.textContent = "Leave";
     say("");
@@ -368,7 +368,7 @@
     S.out = { t: 0, cam };
     mode = "exit";
     world.style.transform = "";
-    if (scale !== 1) { scale = 1; drop = 0; S.out.cam = 0; }
+    if (scale !== 1) { scale = 1; S.out.cam = 0; }
     hud.classList.add("off"); pads.classList.add("off");
     hud.inert = pads.inert = true;
     release();
@@ -377,6 +377,7 @@
   function finish() {
     mode = "quiet";
     S = null;
+    skyLast = -Infinity;
     layer.textContent = "";
     $("#copy").textContent = "Copy";
     for (const el of [dark, fx]) el.hidden = true;
@@ -670,9 +671,10 @@
     const all = P.filter((p) => p.text).length;
     S.result = `Home in ${time()}, with ${S.touched.size} of ${all} lines lit by foot.` + (S.best ? "" : ` Your best is ${Math.floor(save.best / 60)}:${String(Math.floor(save.best % 60)).padStart(2, "0")}.`);
     say("Home.");
+    hud.classList.add("end"); pads.classList.add("off"); // The bar moves down, out of the sky.
   }
   function winning(dt) {
-    const w = S.w, h = home(), fit = Math.min(1, (vh - 96) / docH);
+    const w = S.w, h = home(), fit = Math.min(1, (vh - hud.offsetHeight - 20) / docH);
     w.t += dt;
     const go = ease(w.t / 1.3);
     S.x = mix(w.x, h.x, go); S.y = mix(w.y, h.y + 9, go) - Math.sin(go * Math.PI) * 40;
@@ -680,11 +682,10 @@
     else {
       scale = w.t < 4.4 ? mix(1, fit, ease((w.t - 1.2) / 1.3)) : mix(fit, 1, ease((w.t - 4.4) / 1.3));
       front = (docH + 200) * ease((w.t - 1.9) / 2.1);
-      drop = (76 * (1 - scale)) / (1 - fit || 1);
-      world.style.transform = scale === 1 ? "" : `translateY(${drop}px) scale(${scale})`;
+      world.style.transform = scale === 1 ? "" : `scale(${scale})`;
     }
     if (w.t > (still.matches ? 1.6 : 5.8) && again.hidden) {
-      scale = 1; drop = 0; world.style.transform = "";
+      scale = 1; world.style.transform = "";
       again.hidden = false; leave.textContent = "Back to the page";
       say(S.result);
     }
@@ -729,7 +730,7 @@
   function drawDark() {
     const w = Math.ceil(vw / CELL) + 1, h = Math.ceil(vh / CELL) + 2;
     if (dark.width !== w || dark.height !== h) { dark.width = w; dark.height = h; Object.assign(dark.style, { width: w * CELL + "px", height: h * CELL + "px" }); dimg = dctx.createImageData(w, h); dpx = new Uint32Array(dimg.data.buffer); light = new Float32Array(w * h); }
-    const row0 = Math.floor(cam / CELL), shift = cam - row0 * CELL, X = (x) => ((x - vw / 2) * scale + vw / 2) / CELL, Y = (y) => (y * scale + drop) / CELL - row0;
+    const row0 = Math.floor(cam / CELL), shift = cam - row0 * CELL, X = (x) => ((x - vw / 2) * scale + vw / 2) / CELL, Y = (y) => (y * scale) / CELL - row0;
     dark.style.transform = `translateY(${-shift}px)`;
     const f = mode === "win" || mode === "fall" ? Y(front) : null;
     light.fill(0);
@@ -769,7 +770,7 @@
     if (fx.width !== Math.round(vw * d) || fx.height !== Math.round(vh * d)) { fx.width = Math.round(vw * d); fx.height = Math.round(vh * d); Object.assign(fx.style, { width: vw + "px", height: vh + "px" }); }
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.clearRect(0, 0, fx.width, fx.height);
-    c.setTransform(d * scale, 0, 0, d * scale, (d * vw * (1 - scale)) / 2, d * (drop - cam));
+    c.setTransform(d * scale, 0, 0, d * scale, (d * vw * (1 - scale)) / 2, -d * cam);
     c.globalAlpha = fade;
     const seen = (y) => y > cam - 60 && y < cam + vh + 60, bob = still.matches ? 0 : Math.round(Math.sin(clockT * 3));
     if (mode !== "win") {
@@ -811,7 +812,7 @@
   }
 
   // ---------------------------------------------------------------- the loop
-  let skyLast = -1, manual = false, acc = 0;
+  let manual = false, acc = 0;
   function loop(now) {
     frame = requestAnimationFrame(loop);
     if (scrollY < 430 && now - skyLast > (still.matches ? 1e9 : 50)) { drawSky(still.matches ? 6 : now / 1000); skyLast = now; }
@@ -851,7 +852,7 @@
   again.addEventListener("click", () => { exit(true); start(); });
   $("#copy").addEventListener("click", (e) => navigator.clipboard?.writeText("visarmullaj07@gmail.com").then(() => { if (mode !== "quiet") return; e.target.textContent = "Copied"; setTimeout(() => mode === "quiet" && (e.target.textContent = "Copy"), 1600); }));
   let resizing = 0;
-  addEventListener("resize", () => { cancelAnimationFrame(resizing); resizing = requestAnimationFrame(() => { hazeAt = -1; if (S && mode !== "exit") { world.style.transform = ""; build(); if (mode === "fall") { const to = checkpoint(S.ch); S.from = home(); S.to = { x: clamp(to.x1 + 70, to.x1, to.x2 - 10), y: to.y }; } } }); });
+  addEventListener("resize", () => { cancelAnimationFrame(resizing); resizing = requestAnimationFrame(() => { hazeAt = -1; skyLast = -Infinity; if (S && mode !== "exit") { world.style.transform = ""; build(); if (mode === "fall") { const to = checkpoint(S.ch); S.from = home(); S.to = { x: clamp(to.x1 + 70, to.x1, to.x2 - 10), y: to.y }; } } }); });
   frame = requestAnimationFrame(loop);
   console.log("One star is loose. Or type ylli.");
 
