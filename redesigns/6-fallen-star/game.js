@@ -115,7 +115,7 @@
         c.fillRect(x, y, 1, 1);
       }
     }
-    if (save.done && mode !== "win") {
+    if (save.done && (mode === "quiet" || mode === "exit")) {
       const pts = [0, 1, 2].map(spot).concat(home(), [5, 4, 3].map(spot)).map((p) => [Math.round(p.x / CELL), Math.round(p.y / CELL)]);
       pts.forEach(([x, y], i) => {
         if (i) for (let k = 1; k < 5; k++) { c.fillStyle = css.dim; c.fillRect(Math.round(mix(pts[i - 1][0], x, k / 5)), Math.round(mix(pts[i - 1][1], y, k / 5)), 1, 1); }
@@ -326,16 +326,17 @@
   const HINTS = ["The RSS link still sends signals upwards.", "Copy is the button beside the email address.", "All posts is on the right, level with Writing.", "", "", "", ""];
 
   // ---------------------------------------------------------------- state
-  let mode = "quiet", S = null, skyLast = -Infinity, clockT = 0, scale = 1, cam = 0, fade = 0, saved = 0, front = 0, frame = 0, last = 0, seed = 7;
+  let mode = "quiet", S = null, skyLast = -Infinity, clockT = 0, scale = 1, cam = 0, fade = 0, saved = 0, byKey = false, front = 0, frame = 0, last = 0, seed = 7;
   const keys = { left: false, right: false, down: false, jump: false };
   const rand = () => ((seed = (seed * 16807) % 2147483647), seed / 2147483647);
   const time = () => `${Math.floor(S.time / 60)}:${String(Math.floor(S.time % 60)).padStart(2, "0")}`;
   const checkpoint = (ch) => [at($("#foot p")), at($("#email")), at($(".posts li:last-child .desc"), -1), at($("#more li:last-child b")), at($("#mjeksia .meta p")), at($("#skanderbeg .meta p")), at($("#skanderbeg h3 a"))][ch];
 
   const hold = (e) => e.preventDefault();
-  function start() {
+  function start(e) {
     if (mode !== "quiet") return;
     saved = cam = scrollY;
+    byKey = e?.detail === 0;
     clockT = 0; seed = 7; scale = 1;
     root.classList.add("playing");
     for (const type of ["wheel", "touchmove"]) addEventListener(type, hold, { passive: false });
@@ -385,7 +386,7 @@
     for (const type of ["wheel", "touchmove"]) removeEventListener(type, hold);
     scrollTo(0, saved);
     root.classList.remove("playing");
-    if (hud.contains(document.activeElement) || document.activeElement === document.body) starButton.focus({ preventScroll: true });
+    if (byKey) starButton.focus({ preventScroll: true });
   }
 
   function advance() {
