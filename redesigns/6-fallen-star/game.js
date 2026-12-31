@@ -328,6 +328,10 @@
   // ---------------------------------------------------------------- state
   let mode = "quiet", S = null, skyLast = -Infinity, clockT = 0, scale = 1, cam = 0, fade = 0, saved = 0, byKey = false, front = 0, frame = 0, last = 0, seed = 7;
   const keys = { left: false, right: false, down: false, jump: false };
+  // A tap can start and end between two frames, so every press is held until the game has seen it once.
+  const unseen = new Set(), ended = new Set();
+  const hold = (k, on) => { if (on) { keys[k] = true; unseen.add(k); ended.delete(k); } else if (unseen.has(k)) ended.add(k); else keys[k] = false; };
+  const settle = () => { unseen.clear(); for (const k of ended) keys[k] = false; ended.clear(); };
   const rand = () => ((seed = (seed * 16807) % 2147483647), seed / 2147483647);
   const time = () => `${Math.floor(S.time / 60)}:${String(Math.floor(S.time % 60)).padStart(2, "0")}`;
   const checkpoint = (ch) => [at($("#foot p")), at($("#email")), at($(".posts li:last-child .desc"), -1), at($("#more li:last-child b")), at($("#mjeksia .meta p")), at($("#skanderbeg .meta p")), at($("#skanderbeg h3 a"))][ch];
@@ -693,7 +697,8 @@
   }
 
   // ---------------------------------------------------------------- one step of time
-  function step(dt) {
+  function step(dt) { tick(dt); settle(); }
+  function tick(dt) {
     clockT += dt;
     if (mode === "fall") {
       const far = S.to.y - S.from.y, wait = 0.75, T = still.matches ? 0.4 : 1 + far / 3000, t = (clockT - wait) / T;
@@ -825,7 +830,7 @@
 
   // ---------------------------------------------------------------- input
   const MAP = { ArrowLeft: "left", a: "left", ArrowRight: "right", d: "right", ArrowDown: "down", s: "down", ArrowUp: "jump", w: "jump", " ": "jump" };
-  const release = () => { for (const k in keys) keys[k] = false; $$(".pads .down").forEach((b) => b.classList.remove("down")); };
+  const release = () => { settle(); for (const k in keys) keys[k] = false; $$(".pads .down").forEach((b) => b.classList.remove("down")); };
   let typed = "";
   addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -834,16 +839,16 @@
     const k = MAP[e.key.length === 1 ? e.key.toLowerCase() : e.key];
     if (!k || (e.key === " " && e.target.closest?.("button"))) return;
     e.preventDefault();
-    keys[k] = true;
+    if (!e.repeat) hold(k, true);
   });
-  addEventListener("keyup", (e) => { const k = MAP[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) keys[k] = false; });
+  addEventListener("keyup", (e) => { const k = MAP[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) hold(k, false); });
   addEventListener("blur", release);
   // Tabbing into the page means the visitor wants the page.
   page.addEventListener("focusin", () => { if (mode !== "quiet" && mode !== "exit") { const y = scrollY; exit(true); scrollTo(0, y); } });
   addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") document.body.classList.add("touch"); }, true);
   if (matchMedia("(pointer: coarse)").matches) document.body.classList.add("touch");
   for (const b of $$("button", pads)) {
-    const set = (on) => (e) => { e.preventDefault(); keys[b.dataset.key] = on; b.classList.toggle("down", on); if (on) try { b.setPointerCapture(e.pointerId); } catch {} };
+    const set = (on) => (e) => { e.preventDefault(); hold(b.dataset.key, on); b.classList.toggle("down", on); if (on) try { b.setPointerCapture(e.pointerId); } catch {} };
     b.addEventListener("pointerdown", set(true));
     for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) b.addEventListener(t, set(false));
     b.addEventListener("contextmenu", (e) => e.preventDefault());
