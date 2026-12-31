@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visar Mullaj</title>
+<meta name="description" content="Visar Mullaj, an Electrical Engineering student in Tirana who builds web and mobile apps with React and TypeScript.">
+<link rel="stylesheet" href="../assets/fonts/mainboard.css">
+<style>
+/* Mainboard: a white circuit board. One chip carries the name, its traces lead to screens that show the work. */
+:root{--board:#e9ebe6;--trace:#d3d7cd;--trace-hi:#f8f9f6;--ink:#15171a;--soft:#4a4f4b;--gold:#d8a63c;--glow:.62;--via:#f8f9f6;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"Martian Mono",ui-monospace,monospace}
+.dark{--board:#191b1d;--trace:#292c2f;--trace-hi:#0f1011;--ink:#e8eae5;--soft:#a5aaa3;--glow:1;--via:#0b0c0d}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--board);color:var(--ink);font:400 18px/1.45 var(--sans);overflow-x:clip;color-scheme:light;transition:background-color .7s,color .7s}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:3px solid #0a66ff;outline-offset:4px}
+ul{list-style:none;padding:0}img{display:block;max-width:100%}
+.board{position:relative;padding:0 max(18px,4vw);max-width:1720px;margin:auto}
+.nets{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.nets .t{fill:none;stroke:var(--trace);stroke-width:5;transition:stroke .7s}.nets .h{fill:none;stroke:var(--trace-hi);stroke-width:1.2;transition:stroke .7s}
+.nets .c{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:.045 1.2;animation:run 5.5s linear infinite}
+.nets circle{fill:var(--via);stroke:var(--gold);stroke-width:4.5}
+@keyframes run{from{stroke-dashoffset:.05}to{stroke-dashoffset:-1.15}}
+.board>*:not(.nets){position:relative}
+h2{font:700 clamp(44px,6.3vw,108px)/.88 var(--sans);font-stretch:75%;letter-spacing:-.035em}
+.txt p{font-size:clamp(19px,1.45vw,22px);line-height:1.42;margin:20px 0 6px;text-wrap:pretty}
+.txt small{display:block;font-size:16px;color:var(--soft);margin-bottom:18px}
+.links{display:flex;flex-wrap:wrap;gap:8px 26px;font-weight:600}
+.ref{font:500 13px/1 var(--mono);font-stretch:75%;color:var(--soft)}
+
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-weight:600}
+header nav{display:flex;gap:24px}header nav a{text-decoration:none}header nav a:hover{text-decoration:underline}
+.sw{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;font-weight:600;min-height:44px}
+.sw i{width:62px;height:28px;border-radius:3px;background:linear-gradient(#c8ccd0,#8e9398);box-shadow:inset 0 0 0 3px #7d8287,0 5px 9px #0005;position:relative}
+.sw i:after{content:"";position:absolute;top:5px;left:30px;width:26px;height:18px;border-radius:2px;background:linear-gradient(90deg,#1d1f22,#45484c 45%,#1d1f22);transition:left .25s}
+.dark .sw i:after{left:6px}
+
+/* the chip */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0 5vw;align-items:end;padding:clamp(24px,4svh,56px) 0 clamp(150px,20vw,280px)}
+.chip{--p:clamp(11px,1.15vw,17px);width:min(46vw,64svh,700px);aspect-ratio:1;position:relative;filter:drop-shadow(0 22px 22px #0000004d)}
+.chip:before,.chip:after{content:"";position:absolute;--m:repeating-linear-gradient(var(--dir),#8a8f94 0,#f4f5f6 calc(var(--p)*.24),#a9aeb3 calc(var(--p)*.6),#0000 calc(var(--p)*.6) calc(var(--p)*1.3))}
+.chip:before{--dir:90deg;inset:-3.6% 4.3%;background:var(--m)}
+.chip:after{--dir:180deg;inset:4.3% -3.6%;background:var(--m)}
+.die{position:absolute;inset:0;z-index:1;border-radius:7px;background:radial-gradient(120% 90% at 22% 8%,#3b3e41,#222426 46%,#17181a);box-shadow:inset 0 0 0 1.5px #4b4e52,inset 0 0 0 9px #1f2123,inset 0 0 0 10px #34373a;padding:9% 9% 8%;display:flex;flex-direction:column;justify-content:flex-end;color:#c3c7c4}
+.die:before{content:"";position:absolute;left:7%;top:7%;width:5.4%;aspect-ratio:1;border-radius:50%;background:#141517;box-shadow:inset 0 3px 4px #000,0 1px 0 #55585b}
+h1{font:700 min(12.1vw,16.8svh,184px)/.8 var(--sans);font-stretch:75%;letter-spacing:-.045em}
+.die p{font:400 clamp(11px,1vw,15px)/1.6 var(--mono);font-stretch:75%;margin-top:7%;color:#9fa4a1}
+.bio{font-size:clamp(20px,1.6vw,25px);line-height:1.36;font-weight:500;align-self:start;padding-top:1vw;text-wrap:pretty}
+.side{display:grid;gap:26px;justify-items:start}
+
+/* screens on ribbon cables */
+.lcd{position:relative;background:linear-gradient(150deg,#2b2d30,#0d0e0f 30%);padding:clamp(7px,.9vw,14px) clamp(7px,.9vw,14px) clamp(18px,2.4vw,36px);border-radius:5px;box-shadow:inset 0 0 0 1.5px #55595d,0 30px 34px -14px #0007;isolation:auto}
+.lcd img{width:100%;border-radius:1px;position:relative}
+.lit{position:relative}
+.lit>.spill{position:absolute;inset:-3% -2.5% -5%;width:105%;height:108%;max-width:none;object-fit:cover;filter:blur(clamp(26px,4vw,64px)) saturate(1.9);opacity:var(--glow);transition:opacity .7s}
+.flex{position:absolute;left:50%;bottom:calc(100% - 4px);width:clamp(84px,11vw,170px);height:clamp(40px,5vw,78px);margin-left:calc(clamp(84px,11vw,170px)/-2);background:repeating-linear-gradient(90deg,#d98a2b 0 5px,#b8661a 5px 8px);box-shadow:0 6px 12px #0004}
+.flex:before{content:"";position:absolute;inset:-12px -13px auto;height:20px;border-radius:2px;background:linear-gradient(#f4f1e6,#cfcabb);box-shadow:0 4px 6px #0005}
+.flex:after{content:"";position:absolute;inset:-12px -13px auto;height:7px;background:#26282a;border-radius:2px 2px 0 0}
+
+.a{padding-bottom:clamp(120px,15vw,230px)}
+.a .row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 6vw;margin-top:clamp(44px,5vw,84px);align-items:start}
+.b{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4.4fr);gap:40px 6vw;align-items:center;padding-bottom:clamp(140px,16vw,250px)}
+.c{display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,7fr);gap:40px 6vw;align-items:center;padding-bottom:clamp(110px,12vw,190px)}
+.c .lcds{display:grid;grid-template-columns:1fr 1.16fr 1.02fr;gap:clamp(14px,3vw,50px);align-items:end}
+.ph{position:relative}.ph img{width:100%;position:relative;filter:drop-shadow(0 24px 18px #0008)}
+.ph:before{content:"";position:absolute;inset:4% -4%;background:#8b63ff;filter:blur(clamp(24px,3.4vw,54px));opacity:calc(var(--glow)*.72);border-radius:30%;transition:opacity .7s}
+.ph .flex{width:56%;margin:0;left:22%;height:clamp(26px,3.4vw,54px);bottom:calc(100% - 6px)}
+
+/* small parts */
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(56px,6vw,100px) clamp(28px,3.6vw,64px);margin-top:clamp(56px,6vw,96px)}
+.parts a,.parts div{display:block;text-decoration:none}
+.parts b{display:block;font-weight:700;font-size:25px;font-stretch:85%;letter-spacing:-.02em;line-height:1.1;margin:26px 0 5px}
+.parts a:hover b{text-decoration:underline;text-decoration-thickness:2px}
+.parts p{font-size:16.5px;line-height:1.4}
+.pkg{display:block;height:118px;position:relative;width:var(--w,170px)}
+.pkg i{position:absolute;inset:14px 0;border-radius:4px;background:linear-gradient(160deg,#404346,#202224 40%,#17181a);box-shadow:inset 0 0 0 1px #505357,0 14px 14px -4px #0006;color:#a9aeab;font:500 13px/1.25 var(--mono);font-stretch:75%;padding:14px 14px 0 26px;font-style:normal;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pkg i:after{content:"";position:absolute;left:10px;top:12px;width:8px;height:8px;border-radius:50%;background:#0c0d0e;box-shadow:0 1px 0 #54575a}
+.pkg:before{content:"";position:absolute;inset:0 9px;background:repeating-linear-gradient(90deg,#f1f2f3 0 6px,#989da2 6px 9px,#0000 9px 19px)}
+.parts a:hover .pkg i{transform:translateY(-9px)}
+.can{width:112px}.can i{inset:0;border-radius:50%;width:112px;height:112px;padding:44px 0 0;text-align:center;color:#33373a;background:linear-gradient(90deg,#24272a 0 27%,#0000 27%),radial-gradient(circle at 36% 28%,#fff,#c6cbd0 45%,#8f959b);box-shadow:inset 0 0 0 7px #aab0b5,0 18px 16px -5px #0006}.can:before,.can i:after{display:none}
+.xtal i{border-radius:44px;inset:24px 0;background:linear-gradient(#f3f4f5,#b3b8bd 60%,#8e9499);color:#33373a;text-align:center;padding:24px 0 0}.xtal:before{inset:46px -14px;background:linear-gradient(90deg,var(--gold) 0 14px,#0000 14px calc(100% - 14px),var(--gold) 0)}.xtal i:after{display:none}
+
+/* the edge connector */
+.edge{border-top:0;padding-top:clamp(110px,12vw,190px)}
+.edge .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:50px 6vw}
+.edge h2{font-size:clamp(40px,4.8vw,80px);margin-bottom:24px}
+.edge li{margin-bottom:20px}.edge li a{font-weight:600;font-size:23px;line-height:1.2}
+.mail{font-size:clamp(21px,2.3vw,34px);font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.copy{font:600 16px var(--sans);background:var(--ink);color:var(--board);border:0;border-radius:3px;min-height:44px;padding:10px 20px;margin:18px 0 22px;cursor:pointer;display:block}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding:clamp(50px,6vw,90px) 0 26px;font-size:16px}
+.fingers{height:clamp(66px,7vw,108px);background:repeating-linear-gradient(90deg,#0000 0 9px,#a97c1f 9px 10px,#f3d489 14px,#d8a63c 26px,#a97c1f 33px 34px,#0000 34px 43px)}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:44px;justify-items:center;padding-bottom:170px}
+  .chip{width:min(80vw,520px);order:-1}h1{font-size:min(21vw,136px)}
+  .bio{font-size:21px;padding:0}.side{width:100%}.sw span{display:none}
+  .a .row,.b,.c,.edge .g{grid-template-columns:minmax(0,1fr)}
+  .c .txt{order:2}.b .txt,.c .txt{padding-top:6px}
+  .parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 26px}.pkg{--w:132px}.parts b{font-size:21px}.parts p{font-size:16px}
+  h2{font-size:clamp(48px,14vw,90px)}
+  .lcd.wide img{aspect-ratio:1.3;object-fit:cover;object-position:28% 50%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nets .c{display:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="board">
+  <svg class="nets" aria-hidden="true"></svg>
+  <header class="top"><button class="sw" type="button" aria-pressed="true" aria-label="Room light"><i></i><span>Room light</span></button><nav aria-label="Main"><a href="#projects">Projects</a><a href="#writing">Blog</a><a href="https://mvisi.dev/resume.pdf">Resume</a></nav></header>
+  <section class="hero">
+    <p class="bio">Electrical Engineering student at the Polytechnic University of Tirana.</p>
+    <div class="chip" id="u1"><div class="die"><h1>Visar Mullaj</h1><p data-clock>Tirana</p></div></div>
+    <div class="side"><p class="bio">I build web apps, mobile apps, and the occasional 3D world.</p><div class="links"><a href="mailto:visarmullaj07@gmail.com">Email</a><a href="https://github.com/mvisi">GitHub</a><a href="https://www.linkedin.com/in/visar-mullaj/">LinkedIn</a></div></div>
+  </section>
+  <main id="projects">
+    <article class="a">
+      <div class="lit"><img class="spill" src="../assets/render-1440.webp" alt=""><div class="flex" data-net="9"></div><div class="lcd wide"><img src="../assets/render-2560.webp" alt="Skanderbeg on horseback beside a dirt road, with green hills, a stone wall and hazy mountains, rendered in the game"></div></div>
+      <div class="row txt"><h2>Skanderbeg at Krujë</h2><div><p style="margin-top:0">Ride Skanderbeg's horse across 20 km of 1443 Albania, from the walls of Krujë to the Adriatic shore.</p><small>Built with three.js and JavaScript</small><div class="links"><a href="https://skanderbeg.pages.dev/">Play it in the browser</a></div></div></div>
+    </article>
+    <article class="b">
+      <div class="lit"><img class="spill" src="../assets/ranked.webp" alt=""><div class="flex" data-net="7"></div><div class="lcd"><img src="../assets/ranked.webp" width="1276" height="718" alt="The Ranked Leagues home page, with example standings"></div></div>
+      <div class="txt"><h2>MC Ranked Leagues</h2><p>Live standings, match history, and player stats for a Minecraft speedrunning league of 1,300 players.</p><small>Built with Astro, React and Convex</small><div class="links"><a href="https://rankedleagues.com/">Visit the league</a><a href="https://github.com/mvisi/mscl-website">Source</a></div></div>
+    </article>
+    <article class="c">
+      <div class="txt"><h2>Mjeksia Online</h2><p>Offline Android app for the Albanian medical state exam, with the full 3,000-question bank and mock tests.</p><small>Built with Expo, React Native and SQLite</small><div class="links"><a href="https://mvisi.dev/blog/mjeksiaonlinedetails/">Read the write-up</a><a href="https://github.com/mvisi/mjeksia-online">Source</a></div></div>
+      <div class="lcds"><div class="ph"><div class="flex" data-net="4"></div><img src="../assets/phone-stats.webp" alt="Statistics screen"></div><div class="ph"><div class="flex" data-net="5"></div><img src="../assets/phone-mistakes.webp" alt="Mistakes screen, listing questions to retry"></div><div class="ph"><div class="flex" data-net="4"></div><img src="../assets/phone-bank.webp" alt="Question bank screen, sorted by subject"></div></div>
+    </article>
+    <section>
+      <h2>More projects</h2>
+      <ul class="parts">
+        <li><a href="https://mcsr-browser.pages.dev/"><span class="pkg" style="--w:190px"><i>1.16.1<br>WASM</i></span><b>Seed Explorer</b><p>Minecraft world generation ported to Rust and WebAssembly, to explore MCSR Ranked seeds and replays in 3D in the browser.</p></a></li>
+        <li><a href="https://mcsrranked-sdk.mvisi.dev/"><span class="pkg" style="--w:128px"><i>npm</i></span><b>mcsrranked-sdk</b><p>Typed TypeScript client for the MCSR Ranked API, on npm.</p></a></li>
+        <li><a href="https://mvisi.dev/matura-nota/"><span class="pkg can"><i>25,000</i></span><b>Matura Nota</b><p>Instant search through national exam results for 25,000 Albanian students.</p></a></li>
+        <li><div><span class="pkg" style="--w:147px"><i>APK</i></span><b>Finelist</b><p>Offline Android app for tracking and ranking the shows and films you watch.</p></div></li>
+        <li><div><span class="pkg xtal" style="--w:178px"><i>Skia</i></span><b>Travel Map</b><p>Offline Android map of the places you've been, drawn with Skia.</p></div></li>
+        <li><a href="https://github.com/mvisi/mcsr-ranked-app"><span class="pkg" style="--w:166px"><i>Expo</i></span><b>MCSR Ranked Mobile</b><p>Android app for MCSR Ranked, built with Expo.</p></a></li>
+        <li><a href="https://hangman-ranked.vercel.app/"><span class="pkg" style="--w:128px"><i>Elo</i></span><b>Hangman Ranked</b><p>Real-time multiplayer Hangman with matchmaking and Elo.</p></a></li>
+        <li><a href="https://github.com/mvisi/spottoyt"><span class="pkg can"><i>96%</i></span><b>SpottoYT</b><p>Moves Spotify playlists to YouTube Music, matching 96% of songs.</p></a></li>
+      </ul>
+    </section>
+  </main>
+  <section class="edge">
+    <div class="g"><div id="writing"><h2>Writing</h2><ul>
+      <li><a href="https://mvisi.dev/blog/mjeksiaonlinedetails/">How I Built Mjeksia Online</a><br>May 5, 2026. An Android app that helps medical students in Albania prepare for exams.</li>
+      <li><a href="https://mvisi.dev/blog/hangmanrankeddetails/">How I made a ranked game from scratch!</a><br>October 22, 2025. Hangman Ranked, a revamp of a game we all know.</li></ul></div>
+    <div id="contact"><h2>Contact</h2><p style="font-size:21px;margin-bottom:10px">Open to internships and freelance work.</p><a class="mail" href="mailto:visarmullaj07@gmail.com">visarmullaj07@gmail.com</a><button class="copy" type="button">Copy address</button></div></div>
+    <footer class="foot"><span>© 2026 Visar Mullaj</span><span class="links"><a href="https://github.com/mvisi">GitHub</a><a href="https://www.linkedin.com/in/visar-mullaj/">LinkedIn</a><a href="https://mvisi.dev/rss.xml">RSS</a></span></footer>
+    <div class="fingers" aria-hidden="true"></div>
+  </section>
+</div>
+<script>
+const $=s=>document.querySelector(s),board=$('.board'),nets=$('.nets'),chip=$('#u1');
+// Route a bundle of traces from the chip, or the screen above, down to each ribbon: straight, 45 degrees, straight.
+function route(){
+  const b=board.getBoundingClientRect(),at=e=>{const r=e.getBoundingClientRect();return{x:r.left-b.left,y:r.top-b.top,w:r.width,h:r.height}};
+  nets.setAttribute('viewBox',`0 0 ${b.width} ${b.height}`);
+  const ends=[...document.querySelectorAll('[data-net]')],c=at(chip),s=b.width<900?9:12;let out='',seed=3;
+  const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const line=(x1,y1,x2,y2,k,n,bend)=>{const o=(k-(n-1)/2)*s,dx=x2-x1,dir=Math.sign(dx),a=y1+bend-dir*o*.414,d=`M${x1+o} ${y1}V${a}L${x2+o} ${a+Math.abs(dx)}V${y2}`;
+    out+=`<path class="t" d="${d}"/><path class="h" d="${d}" transform="translate(-2.4 0)"/>`;if(k%3===1)out+=`<path class="c" pathLength="1" d="${d}" style="animation-delay:${(-rnd()*5.5).toFixed(2)}s"/>`};
+  ends.forEach((e,i)=>{const t=at(e),n=+e.dataset.net,x=t.x+t.w/2,y=t.y-4;let from;
+    if(i===0)from={x:c.x+c.w/2,y:c.y+c.h};
+    else if(i===1)from={x:b.width*.72,y:at(ends[0]).y+at(ends[0]).h+60};
+    else{const m=at(ends[1]);from={x:b.width*(.12+.05*i),y:m.y+m.h+60}}
+    const room=y-from.y,max=room*.8,dx=Math.max(-max,Math.min(max,x-from.x));
+    for(let k=0;k<n;k++)line(x-dx,from.y,x,y,k,n,Math.max(10,(room-Math.abs(dx))*.45));
+  });
+  // Stubs that fan out from the chip's other pins and end in plated holes.
+  const small=b.width<900;
+  for(let k=0;k<(small?5:11);k++){for(const side of[-1,1]){
+    const x=side<0?c.x-4:c.x+c.w+4,y=c.y+c.h*(.46+.045*k),l=(small?14:40)+k*s*(small?.6:1.5),drop=(small?40:90)+((k*37)%70),X=x+side*l,Y=y+drop+ (small?20:c.h*.3)-k*4;
+    const d=`M${x} ${y}H${X-side*10}L${X} ${y+10}V${Y}`;out+=`<path class="t" d="${d}"/><path class="h" d="${d}" transform="translate(-2.4 0)"/><circle cx="${X}" cy="${Y}" r="6"/>`}}
+  nets.innerHTML=out;
+}
+new ResizeObserver(route).observe(board);document.fonts.ready.then(route);addEventListener('load',route);
+$('.sw').onclick=e=>{const off=document.body.classList.toggle('dark');e.currentTarget.setAttribute('aria-pressed',!off)};
+const clock=()=>$('[data-clock]').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Tirane',hour:'2-digit',minute:'2-digit'}).format(new Date())+' in Tirana';clock();setInterval(clock,15e3);
+$('.copy').onclick=e=>navigator.clipboard.writeText('visarmullaj07@gmail.com').then(()=>{e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy address',1600)},()=>{e.target.textContent='Select the address to copy it'});
+</script>
+</body>
+</html>
