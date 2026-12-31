@@ -34,10 +34,10 @@ ul{list-style:none;padding:0}img{display:block;max-width:100%}
 .profile svg{position:absolute;left:0;bottom:0;width:100%;height:78px;display:block}
 .profile img{position:absolute;width:64px;bottom:0;left:0;transform-origin:50% 100%;will-change:transform;margin-left:-32px}
 .profile span{position:absolute;top:8px;font-size:15px;font-weight:600}
-.profile span:first-of-type{left:20px}.profile span:last-of-type{right:20px;text-align:right}
+.profile span:first-of-type{left:20px}.profile span:last-of-type{right:84px;text-align:right}
 
 /* open water */
-.s0{--l:max(20px,5vw);--t:46svh;--w:min(560px,100vw - 40px);color:#fff}
+.s0{--l:max(20px,5vw);--t:58svh;--w:min(560px,100vw - 40px);color:#fff}
 .s0 p{font-size:clamp(21px,1.9vw,28px);line-height:1.34;font-weight:500;text-wrap:pretty}
 .s0 .links{margin-top:20px}
 /* insets: pictures set into the map with a neatline */
@@ -59,13 +59,13 @@ h2{font:800 clamp(30px,2.9vw,44px)/1 var(--sans);letter-spacing:-.025em}
 .s3 li:before{content:"";position:absolute;left:0;top:4px;width:17px;height:17px;border:3px solid var(--ink);background:#fff;border-radius:50%;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 9px var(--road)}
 .s3 li.priv:before{box-shadow:none}
 .s3 b{display:block;font-size:24px;font-weight:800;line-height:1.1;letter-spacing:-.02em}.s3 a{text-decoration:none;display:block}.s3 a:hover b{text-decoration:underline}
-.s4{--l:5vw;--t:calc(52px + 4svh);--w:min(74vw,calc((100svh - 400px)*3.1))}
-.pic{position:relative;aspect-ratio:3840/1170}
+.s4{--l:5vw;--t:calc(52px + 4svh);--w:min(76vw,calc((100svh - 390px)*2.35))}
+.pic{position:relative;aspect-ratio:2.625}
 .pic .scene{position:absolute;inset:0;overflow:hidden}
-.pic .scene img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none}
-.pic .out{position:absolute;left:25%;top:70.09%;width:18.75%;filter:drop-shadow(12px 14px 8px #0e262280);max-width:none}
-.s4 .cap{padding-left:46%;grid-template-columns:minmax(0,1fr);padding-top:18px;padding-bottom:16px}
-.s4 .cap h2{max-width:none;font-size:clamp(32px,3.4vw,54px)}
+.pic .scene img{position:absolute;left:0;top:0;width:125%;height:auto;max-width:none}
+.pic .out{position:absolute;left:31.25%;top:70.1%;width:23.44%;filter:drop-shadow(12px 14px 8px #0e262280);max-width:none}
+.s4 .cap{padding-left:57%;grid-template-columns:minmax(0,1fr);padding-top:18px;padding-bottom:16px}
+.s4 .cap h2{max-width:none;font-size:clamp(30px,2.6vw,42px)}
 
 /* the sheet's margin */
 .margin{border-top:1.5px solid var(--ink);position:relative;z-index:6;background:#fff;padding:clamp(44px,6vw,90px) max(20px,5vw) 26px}
@@ -128,14 +128,14 @@ h2{font:800 clamp(30px,2.9vw,44px)/1 var(--sans);letter-spacing:-.025em}
     <section class="stop s3" data-m="3000,1860" data-at="0.6457" data-f=".47,.5" data-ph=".5,.9">
       <h2>More projects</h2>
       <ul>
-        <li style="--x:4%;--y:25%"><a href="https://mcsr-browser.pages.dev/"><b>Seed Explorer</b>Minecraft world generation ported to Rust and WebAssembly, to explore MCSR Ranked seeds and replays in 3D in the browser.</a></li>
-        <li style="--x:27%;--y:9%"><a href="https://mcsrranked-sdk.mvisi.dev/"><b>mcsrranked-sdk</b>Typed TypeScript client for the MCSR Ranked API, on npm.</a></li>
+        <li style="--x:2%;--y:34%"><a href="https://mcsr-browser.pages.dev/"><b>Seed Explorer</b>Minecraft world generation ported to Rust and WebAssembly, to explore MCSR Ranked seeds and replays in 3D in the browser.</a></li>
+        <li style="--x:21%;--y:10%"><a href="https://mcsrranked-sdk.mvisi.dev/"><b>mcsrranked-sdk</b>Typed TypeScript client for the MCSR Ranked API, on npm.</a></li>
         <li style="--x:53%;--y:3%"><a href="https://mvisi.dev/matura-nota/"><b>Matura Nota</b>Instant search through national exam results for 25,000 Albanian students.</a></li>
-        <li class="priv" style="--x:78%;--y:15%"><b>Finelist</b>Offline Android app for tracking and ranking the shows and films you watch.</li>
+        <li class="priv" style="--x:72%;--y:17%"><b>Finelist</b>Offline Android app for tracking and ranking the shows and films you watch.</li>
         <li class="priv" style="--x:10%;--y:68%"><b>Travel Map</b>Offline Android map of the places you've been, drawn with Skia.</li>
-        <li style="--x:35%;--y:80%"><a href="https://github.com/mvisi/mcsr-ranked-app"><b>MCSR Ranked Mobile</b>Android app for MCSR Ranked, built with Expo.</a></li>
+        <li style="--x:33%;--y:78%"><a href="https://github.com/mvisi/mcsr-ranked-app"><b>MCSR Ranked Mobile</b>Android app for MCSR Ranked, built with Expo.</a></li>
         <li style="--x:56%;--y:36%"><a href="https://hangman-ranked.vercel.app/"><b>Hangman Ranked</b>Real-time multiplayer Hangman with matchmaking and Elo.</a></li>
-        <li style="--x:77%;--y:57%"><a href="https://github.com/mvisi/spottoyt"><b>SpottoYT</b>Moves Spotify playlists to YouTube Music, matching 96% of songs.</a></li>
+        <li style="--x:66%;--y:83%"><a href="https://github.com/mvisi/spottoyt"><b>SpottoYT</b>Moves Spotify playlists to YouTube Music, matching 96% of songs.</a></li>
       </ul>
     </section>
     <article class="stop s4" data-m="4137,1241" data-at="1" data-f=".62,.8" data-ph=".5,.84">
@@ -144,7 +144,7 @@ h2{font:800 clamp(30px,2.9vw,44px)/1 var(--sans);letter-spacing:-.025em}
     </article>
 
     <div class="bar"><a href="#top">Visar Mullaj</a><nav aria-label="Main"><button data-go="1" class="hide">Leagues</button><button data-go="2" class="hide">Mjeksia</button><button data-go="3" class="hide">More</button><button data-go="4">Skanderbeg</button><a href="#writing">Blog</a><a href="https://mvisi.dev/resume.pdf">Resume</a></nav></div>
-    <div class="profile" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><defs><clipPath id="done"><rect width="0" height="100"/></clipPath></defs><path d="M0 100L0 99.9L6 99.9L12 99.9L19 99.8L25 99.8L31 99.8L37 99.7L44 99.6L50 99.5L56 99.4L62 99.3L69 99.1L75 99.0L81 98.8L88 98.5L94 98.3L100 98.0L106 97.7L112 97.4L119 97.0L125 96.5L131 96.0L137 95.1L144 94.1L150 93.1L156 92.3L162 91.3L169 90.9L175 90.7L181 90.8L188 90.3L194 89.0L200 86.7L206 85.1L212 84.0L219 83.9L225 85.1L231 87.5L238 88.9L244 89.8L250 90.3L256 90.2L262 89.2L269 88.6L275 88.3L281 87.8L288 87.1L294 86.8L300 85.4L306 83.0L312 80.4L319 78.2L325 76.4L331 76.8L338 79.4L344 83.5L350 88.0L356 92.5L362 95.5L369 97.1L375 97.8L381 98.0L387 98.0L394 98.1L400 98.1L406 98.1L412 98.2L419 98.2L425 98.3L431 98.3L438 98.2L444 98.2L450 98.1L456 98.1L462 98.0L469 98.0L475 97.9L481 97.9L488 97.9L494 97.9L500 97.8L506 97.8L513 97.7L519 97.5L525 97.3L531 97.2L538 97.1L544 97.0L550 97.0L556 96.9L562 96.8L569 96.8L575 96.7L581 96.7L588 96.7L594 96.6L600 96.6L606 96.6L612 96.5L619 96.5L625 96.4L631 96.4L638 96.3L644 96.3L650 96.2L656 96.1L662 96.1L669 96.1L675 96.1L681 96.1L687 96.1L694 96.0L700 95.8L706 95.6L712 95.4L719 95.1L725 94.8L731 94.6L737 94.3L744 94.0L750 93.8L756 93.6L762 93.5L769 93.2L775 92.6L781 91.5L788 90.4L794 89.4L800 88.4L806 87.6L812 87.1L819 86.7L825 86.1L831 85.6L838 85.1L844 84.9L850 84.8L856 84.5L862 83.8L869 82.5L875 80.2L881 76.4L888 71.5L894 66.5L900 61.5L906 56.1L912 50.6L919 45.7L925 41.0L931 37.4L938 35.3L944 35.4L950 36.9L956 38.2L962 38.3L969 36.6L975 33.0L981 28.0L987 21.5L994 15.9L1000 12.0L1000 100Z" fill="#cfe3c6"/><path d="M0 100L0 99.9L6 99.9L12 99.9L19 99.8L25 99.8L31 99.8L37 99.7L44 99.6L50 99.5L56 99.4L62 99.3L69 99.1L75 99.0L81 98.8L88 98.5L94 98.3L100 98.0L106 97.7L112 97.4L119 97.0L125 96.5L131 96.0L137 95.1L144 94.1L150 93.1L156 92.3L162 91.3L169 90.9L175 90.7L181 90.8L188 90.3L194 89.0L200 86.7L206 85.1L212 84.0L219 83.9L225 85.1L231 87.5L238 88.9L244 89.8L250 90.3L256 90.2L262 89.2L269 88.6L275 88.3L281 87.8L288 87.1L294 86.8L300 85.4L306 83.0L312 80.4L319 78.2L325 76.4L331 76.8L338 79.4L344 83.5L350 88.0L356 92.5L362 95.5L369 97.1L375 97.8L381 98.0L387 98.0L394 98.1L400 98.1L406 98.1L412 98.2L419 98.2L425 98.3L431 98.3L438 98.2L444 98.2L450 98.1L456 98.1L462 98.0L469 98.0L475 97.9L481 97.9L488 97.9L494 97.9L500 97.8L506 97.8L513 97.7L519 97.5L525 97.3L531 97.2L538 97.1L544 97.0L550 97.0L556 96.9L562 96.8L569 96.8L575 96.7L581 96.7L588 96.7L594 96.6L600 96.6L606 96.6L612 96.5L619 96.5L625 96.4L631 96.4L638 96.3L644 96.3L650 96.2L656 96.1L662 96.1L669 96.1L675 96.1L681 96.1L687 96.1L694 96.0L700 95.8L706 95.6L712 95.4L719 95.1L725 94.8L731 94.6L737 94.3L744 94.0L750 93.8L756 93.6L762 93.5L769 93.2L775 92.6L781 91.5L788 90.4L794 89.4L800 88.4L806 87.6L812 87.1L819 86.7L825 86.1L831 85.6L838 85.1L844 84.9L850 84.8L856 84.5L862 83.8L869 82.5L875 80.2L881 76.4L888 71.5L894 66.5L900 61.5L906 56.1L912 50.6L919 45.7L925 41.0L931 37.4L938 35.3L944 35.4L950 36.9L956 38.2L962 38.3L969 36.6L975 33.0L981 28.0L987 21.5L994 15.9L1000 12.0L1000 100Z" fill="#d3122f" clip-path="url(#done)"/></svg><img src="../assets/rider.webp" alt=""><span>Adriatic, sea level</span><span>Krujë, 490 m</span></div>
+    <div class="profile" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><defs><clipPath id="done"><rect width="0" height="100"/></clipPath></defs><path d="M0 100L0 99.9L6 99.9L12 99.9L19 99.8L25 99.8L31 99.8L37 99.7L44 99.6L50 99.5L56 99.4L62 99.3L69 99.1L75 99.0L81 98.8L88 98.5L94 98.3L100 98.0L106 97.7L112 97.4L119 97.0L125 96.5L131 96.0L137 95.1L144 94.1L150 93.1L156 92.3L162 91.3L169 90.9L175 90.7L181 90.8L188 90.3L194 89.0L200 86.7L206 85.1L212 84.0L219 83.9L225 85.1L231 87.5L238 88.9L244 89.8L250 90.3L256 90.2L262 89.2L269 88.6L275 88.3L281 87.8L288 87.1L294 86.8L300 85.4L306 83.0L312 80.4L319 78.2L325 76.4L331 76.8L338 79.4L344 83.5L350 88.0L356 92.5L362 95.5L369 97.1L375 97.8L381 98.0L387 98.0L394 98.1L400 98.1L406 98.1L412 98.2L419 98.2L425 98.3L431 98.3L438 98.2L444 98.2L450 98.1L456 98.1L462 98.0L469 98.0L475 97.9L481 97.9L488 97.9L494 97.9L500 97.8L506 97.8L513 97.7L519 97.5L525 97.3L531 97.2L538 97.1L544 97.0L550 97.0L556 96.9L562 96.8L569 96.8L575 96.7L581 96.7L588 96.7L594 96.6L600 96.6L606 96.6L612 96.5L619 96.5L625 96.4L631 96.4L638 96.3L644 96.3L650 96.2L656 96.1L662 96.1L669 96.1L675 96.1L681 96.1L687 96.1L694 96.0L700 95.8L706 95.6L712 95.4L719 95.1L725 94.8L731 94.6L737 94.3L744 94.0L750 93.8L756 93.6L762 93.5L769 93.2L775 92.6L781 91.5L788 90.4L794 89.4L800 88.4L806 87.6L812 87.1L819 86.7L825 86.1L831 85.6L838 85.1L844 84.9L850 84.8L856 84.5L862 83.8L869 82.5L875 80.2L881 76.4L888 71.5L894 66.5L900 61.5L906 56.1L912 50.6L919 45.7L925 41.0L931 37.4L938 35.3L944 35.4L950 36.9L956 38.2L962 38.3L969 36.6L975 33.0L981 28.0L987 21.5L994 15.9L1000 12.0L1000 100Z" fill="#cfe3c6"/><path d="M0 100L0 99.9L6 99.9L12 99.9L19 99.8L25 99.8L31 99.8L37 99.7L44 99.6L50 99.5L56 99.4L62 99.3L69 99.1L75 99.0L81 98.8L88 98.5L94 98.3L100 98.0L106 97.7L112 97.4L119 97.0L125 96.5L131 96.0L137 95.1L144 94.1L150 93.1L156 92.3L162 91.3L169 90.9L175 90.7L181 90.8L188 90.3L194 89.0L200 86.7L206 85.1L212 84.0L219 83.9L225 85.1L231 87.5L238 88.9L244 89.8L250 90.3L256 90.2L262 89.2L269 88.6L275 88.3L281 87.8L288 87.1L294 86.8L300 85.4L306 83.0L312 80.4L319 78.2L325 76.4L331 76.8L338 79.4L344 83.5L350 88.0L356 92.5L362 95.5L369 97.1L375 97.8L381 98.0L387 98.0L394 98.1L400 98.1L406 98.1L412 98.2L419 98.2L425 98.3L431 98.3L438 98.2L444 98.2L450 98.1L456 98.1L462 98.0L469 98.0L475 97.9L481 97.9L488 97.9L494 97.9L500 97.8L506 97.8L513 97.7L519 97.5L525 97.3L531 97.2L538 97.1L544 97.0L550 97.0L556 96.9L562 96.8L569 96.8L575 96.7L581 96.7L588 96.7L594 96.6L600 96.6L606 96.6L612 96.5L619 96.5L625 96.4L631 96.4L638 96.3L644 96.3L650 96.2L656 96.1L662 96.1L669 96.1L675 96.1L681 96.1L687 96.1L694 96.0L700 95.8L706 95.6L712 95.4L719 95.1L725 94.8L731 94.6L737 94.3L744 94.0L750 93.8L756 93.6L762 93.5L769 93.2L775 92.6L781 91.5L788 90.4L794 89.4L800 88.4L806 87.6L812 87.1L819 86.7L825 86.1L831 85.6L838 85.1L844 84.9L850 84.8L856 84.5L862 83.8L869 82.5L875 80.2L881 76.4L888 71.5L894 66.5L900 61.5L906 56.1L912 50.6L919 45.7L925 41.0L931 37.4L938 35.3L944 35.4L950 36.9L956 38.2L962 38.3L969 36.6L975 33.0L981 28.0L987 21.5L994 15.9L1000 12.0L1000 100Z" fill="#d3122f" clip-path="url(#done)"/></svg><img src="../assets/rider.webp" alt=""><span>Adriatic, sea level</span><span>Krujë</span></div>
   </div>
 </section>
 <section class="margin">
@@ -164,7 +164,7 @@ const stops=[...document.querySelectorAll('.stop')].map(el=>({el,m:nums(el.datas
 $('#dots').innerHTML=stops.map(s=>`<circle cx="${s.m[0]}" cy="${s.m[1]}" r="17"/>`).join('');
 const mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*t*(t*(t*6-15)+10),HOLD=.44;
 let W,H,base,phone;
-function measure(){W=innerWidth;H=$('.stage').clientHeight;phone=W<=820;base=phone?.62:Math.max(1,W/1440)}
+function measure(){W=innerWidth;H=$('.stage').clientHeight;phone=W<=820;base=phone?.62:Math.max(.7,Math.min(W/1440,H/850))}
 function draw(){
   const r=ride.getBoundingClientRect(),n=stops.length-1,p=Math.min(1,Math.max(0,-r.top/(r.height-H)));
   // Each stop holds still for a while, then the camera flies to the next one.
@@ -176,10 +176,14 @@ function draw(){
   let shapes='';
   stops.forEach((o,k)=>{
     const f=phone?o.ph:o.f,mx=(o.m[0]-x)*s+W/2,my=(o.m[1]-y)*s+H/2,dx=mx-f[0]*W,dy=my-f[1]*H,near=Math.abs(dx)<W*1.4&&Math.abs(dy)<H*1.6;
-    o.el.style.visibility=near?'visible':'hidden';
-    if(!near)return;
-    o.el.style.transform=`translate(${dx}px,${dy}px)`;
-    if(o.cone){const c=o.el.firstElementChild.getBoundingClientRect(),st=$('.stage').getBoundingClientRect().top;
+    // A stop unfolds out of its place on the map and folds back into it.
+    const v=Math.max(0,Math.min(1,1.25-Math.abs(k===i?t:k===i+1?1-t:1)*2.1));
+    o.el.style.visibility=near&&v>0?'visible':'hidden';
+    if(!near||!v)return;
+    o.el.style.transformOrigin=`${f[0]*W-o.el.offsetLeft}px ${f[1]*H-o.el.offsetTop}px`;
+    o.el.style.opacity=v;
+    o.el.style.transform=`translate(${dx}px,${dy}px) scale(${.12+.88*v})`;
+    if(o.cone&&v===1){const c=o.el.firstElementChild.getBoundingClientRect(),st=$('.stage').getBoundingClientRect().top;
       shapes+=phone?`<polygon points="${mx},${my} ${c.left+20},${c.bottom-st-4} ${c.right-20},${c.bottom-st-4}"/>`:`<polygon points="${mx},${my} ${c.left+4},${c.top-st+8} ${c.left+4},${c.bottom-st-8}"/>`}
   });
   cones.innerHTML=shapes;
