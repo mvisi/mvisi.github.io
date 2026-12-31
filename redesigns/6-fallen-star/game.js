@@ -55,7 +55,7 @@
 
   // ---------------------------------------------------------------- saved between visits
   const KEY = "fallen-star";
-  let save = { done: false, best: 0, ch: 0 };
+  let save = { done: false, best: 0, ch: 0, time: 0, lit: [], helmet: false };
   try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
 
@@ -325,7 +325,7 @@
   const HINTS = ["The RSS link still sends signals upwards.", "Copy is the button beside the email address.", "All posts is on the right, level with Writing.", "", "", "", ""];
 
   // ---------------------------------------------------------------- state
-  let mode = "quiet", S = null, clockT = 0, scale = 1, cam = 0, fade = 0, saved = 0, front = 0, frame = 0, last = 0, seed = 7;
+  let mode = "quiet", S = null, clockT = 0, scale = 1, drop = 0, cam = 0, fade = 0, saved = 0, front = 0, frame = 0, last = 0, seed = 7;
   const keys = { left: false, right: false, down: false, jump: false };
   const rand = () => ((seed = (seed * 16807) % 2147483647), seed / 2147483647);
   const time = () => `${Math.floor(S.time / 60)}:${String(Math.floor(S.time % 60)).padStart(2, "0")}`;
@@ -341,8 +341,8 @@
     S = {
       ch: save.ch, x: 0, y: 0, vx: 0, vy: 0, face: 1, ground: null, k: "", drop: null, coyote: 0, buffer: 0, held: false, fly: 0, idle: 0, walk: 0,
       copied: save.ch > 1, posts: save.ch > 2, q: save.ch > 4 ? 3 : 0, lift: null, busy: 0, bugs: [0, 1, 3, 4, 6].map((i, n) => ({ i, f: 0.2 + 0.15 * n, dir: n % 2 ? 1 : -1, v: 26 + 5 * n, dead: save.ch > 3 })),
-      lit: new Map(), touched: new Set(), zone: [], piece: null, blocks: [], place: true, awake: false, darkY: Infinity, caught: 0, invuln: 0, hurts: 0, flawless: false,
-      bits: [], words: [], trail: [], pins: false, letters: 0, since: 0, time: 0, shake: 0, charge: 0, dim: 1,
+      lit: new Map(), touched: new Set(save.ch ? save.lit : []), zone: [], piece: null, blocks: [], place: true, awake: false, darkY: Infinity, caught: 0, invuln: 0, hurts: 0, flawless: save.ch > 0 && save.helmet,
+      bits: [], words: [], trail: [], pins: false, letters: 0, since: 0, time: save.ch ? save.time : 0, shake: 0, charge: 0, dim: 1,
     };
     for (let i = 0; i < save.ch; i++) S.zone[i] = 1;
     build();
@@ -367,7 +367,7 @@
     S.out = { t: 0, cam };
     mode = "exit";
     world.style.transform = "";
-    if (scale !== 1) { scale = 1; S.out.cam = 0; }
+    if (scale !== 1) { scale = 1; drop = 0; S.out.cam = 0; }
     hud.classList.add("off"); pads.classList.add("off");
     hud.inert = pads.inert = true;
     release();
@@ -390,7 +390,7 @@
     burst(S.x, S.y - 12, 26, "accent");
     S.zone[S.ch] = clockT;
     S.ch++;
-    save.ch = S.ch; store();
+    Object.assign(save, { ch: S.ch, time: S.time, lit: [...S.touched], helmet: S.flawless }); store();
     S.since = 0;
     say(TEXT[S.ch]());
     slots();
@@ -450,7 +450,7 @@
   }
   function wake() {
     S.awake = true;
-    S.darkY = Math.max(S.y + vh * 0.5, S.y + 330);
+    S.darkY = S.y + Math.max(vh * 0.5, 330);
     say("Something below noticed the light. Climb!");
   }
 
@@ -526,7 +526,7 @@
     if (S.ch === 5 && S.y < k.b + 2 && S.y > k.b - 60 && Math.abs(S.x - horseX()) < 24) mount();
     S.blocks = S.blocks.filter((b) => (b.t += dt) < 7);
     if (S.awake) {
-      S.darkY = Math.max(S.darkY - dt * (S.darkY - S.y > vh * 0.62 ? 190 : S.sixth ? 34 : 44), -60);
+      S.darkY = Math.max(S.darkY - dt * (S.darkY - S.y > vh * 0.43 ? 190 : S.sixth ? 38 : 50), -60);
       if (S.darkY < S.y - 6) return caught();
     }
     if (S.ch === 6 && S.y < 24) win();
@@ -606,10 +606,12 @@
   function drawRide() {
     const R = S.ride, k = shots.skanderbeg, w = Math.ceil((k.r - k.l) / CELL), h = Math.ceil((k.b - k.t) / CELL);
     if (!scene || scene.width !== w || scene.height !== h) { scene = document.createElement("canvas"); scene.width = w; scene.height = h; sctx = scene.getContext("2d"); simg = sctx.createImageData(w, h); }
+    const castleX = Math.round(w - 62 * ease(clamp(1 - R.km / 3, 0, 1)));
     const px = new Uint32Array(simg.data.buffer), bg = u32(rgb.bg), dim = u32(rgb.dim), acc = u32(rgb.accent), ground = h - 12, end = clamp(1 - R.km / 3, 0, 1);
     for (let i = 0; i < w; i++) {
       const a = i + R.run * 0.12, b = i + R.run * 0.35;
-      const far = h * 0.46 + Math.sin(a * 0.031) * h * 0.09 + Math.sin(a * 0.083 + 1) * h * 0.035 + Math.sin(a * 0.21) * 1.2;
+      const hill = h * 0.5 + 6 + Math.max(0, Math.abs(i - castleX - 30) - 30) * 0.45;
+      const far = Math.min(hill, h * 0.46 + Math.sin(a * 0.031) * h * 0.09 + Math.sin(a * 0.083 + 1) * h * 0.035 + Math.sin(a * 0.21) * 1.2);
       const near = h * 0.72 + Math.sin(b * 0.027 + 2) * h * 0.07 + Math.sin(b * 0.071) * h * 0.025;
       for (let j = 0; j < h; j++) {
         const t = bayer(i, j);
@@ -625,7 +627,7 @@
     if (R.p > 0.5) {
       // Krujë: its walls and tower come into view over the last few kilometres.
       if (end > 0) {
-        const x = Math.round(w - 62 * ease(end)), y = Math.round(h * 0.5);
+        const x = castleX, y = Math.round(h * 0.5);
         sctx.fillStyle = css.pale;
         sctx.fillRect(x, y, 60, 7); for (let i = 0; i < 60; i += 4) sctx.fillRect(x + i, y - 2, 2, 2);
         sctx.fillRect(x + 12, y - 13, 9, 13); for (let i = 0; i < 9; i += 3) sctx.fillRect(x + 12 + i, y - 15, 2, 2);
@@ -669,7 +671,7 @@
     say("Home.");
   }
   function winning(dt) {
-    const w = S.w, h = home(), fit = Math.min(1, vh / docH) * 0.94;
+    const w = S.w, h = home(), fit = Math.min(1, (vh - 96) / docH);
     w.t += dt;
     const go = ease(w.t / 1.3);
     S.x = mix(w.x, h.x, go); S.y = mix(w.y, h.y + 9, go) - Math.sin(go * Math.PI) * 40;
@@ -677,10 +679,11 @@
     else {
       scale = w.t < 4.4 ? mix(1, fit, ease((w.t - 1.2) / 1.3)) : mix(fit, 1, ease((w.t - 4.4) / 1.3));
       front = (docH + 200) * ease((w.t - 1.9) / 2.1);
-      world.style.transform = scale === 1 ? "" : `scale(${scale})`;
+      drop = (76 * (1 - scale)) / (1 - fit || 1);
+      world.style.transform = scale === 1 ? "" : `translateY(${drop}px) scale(${scale})`;
     }
     if (w.t > (still.matches ? 1.6 : 5.8) && again.hidden) {
-      scale = 1; world.style.transform = "";
+      scale = 1; drop = 0; world.style.transform = "";
       again.hidden = false; leave.textContent = "Back to the page";
       say(S.result);
     }
@@ -725,7 +728,7 @@
   function drawDark() {
     const w = Math.ceil(vw / CELL) + 1, h = Math.ceil(vh / CELL) + 2;
     if (dark.width !== w || dark.height !== h) { dark.width = w; dark.height = h; Object.assign(dark.style, { width: w * CELL + "px", height: h * CELL + "px" }); dimg = dctx.createImageData(w, h); dpx = new Uint32Array(dimg.data.buffer); light = new Float32Array(w * h); }
-    const row0 = Math.floor(cam / CELL), shift = cam - row0 * CELL, X = (x) => ((x - vw / 2) * scale + vw / 2) / CELL, Y = (y) => (y * scale) / CELL - row0;
+    const row0 = Math.floor(cam / CELL), shift = cam - row0 * CELL, X = (x) => ((x - vw / 2) * scale + vw / 2) / CELL, Y = (y) => (y * scale + drop) / CELL - row0;
     dark.style.transform = `translateY(${-shift}px)`;
     const f = mode === "win" || mode === "fall" ? Y(front) : null;
     light.fill(0);
@@ -746,7 +749,7 @@
       const q = 1.35 * (1 - Math.hypot(i - sx, j - sy) / r);
       if (q > light[j * w + i]) light[j * w + i] = q;
     }
-    const a = Math.round(255 * 0.86 * fade), shade = u32(rgb.bg, a), black = u32(rgb.bg), dk = S.awake || mode === "caught" ? Y(S.darkY) : Infinity, rise = mode === "caught" ? S.ct / 0.8 : 0;
+    const a = Math.round(255 * 0.82 * fade), shade = u32(rgb.bg, a), black = u32(rgb.bg), dk = S.awake || mode === "caught" ? Y(S.darkY) : Infinity, rise = mode === "caught" ? S.ct / 0.8 : 0;
     for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
       const n = j * w + i, t = bayer(i, j + row0);
       let v = light[n] >= 1 || 1 - light[n] < t ? 0 : shade;
@@ -765,7 +768,7 @@
     if (fx.width !== Math.round(vw * d) || fx.height !== Math.round(vh * d)) { fx.width = Math.round(vw * d); fx.height = Math.round(vh * d); Object.assign(fx.style, { width: vw + "px", height: vh + "px" }); }
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.clearRect(0, 0, fx.width, fx.height);
-    c.setTransform(d * scale, 0, 0, d * scale, (d * vw * (1 - scale)) / 2, -d * cam);
+    c.setTransform(d * scale, 0, 0, d * scale, (d * vw * (1 - scale)) / 2, d * (drop - cam));
     c.globalAlpha = fade;
     const seen = (y) => y > cam - 60 && y < cam + vh + 60, bob = still.matches ? 0 : Math.round(Math.sin(clockT * 3));
     if (mode !== "win") {

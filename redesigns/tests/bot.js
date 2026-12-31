@@ -11,7 +11,7 @@ function bot(g, opt = {}) {
       for (const q of all) {
         if (seen.has(q) || (q.option !== undefined && !goal(q))) continue;
         const up = p.y - q.y;
-        if ((up > 0 && up <= s.JUMP - 6 && gap(p, q) < 34) || (up < 0 && gap(p, q) === 0 && !p.solid) || (Math.abs(up) < 3 && gap(p, q) < 90)) { seen.set(q, p); queue.push(q); }
+        if ((up > -20 && up <= s.JUMP - 6 && gap(p, q) < (up < 40 ? 62 : 34) && (up > 0 || gap(p, q) > 0)) || (up < 0 && gap(p, q) === 0 && !p.solid) || (Math.abs(up) < 3 && gap(p, q) < 90)) { seen.set(q, p); queue.push(q); }
       }
     }
     return null;
