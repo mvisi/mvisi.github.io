@@ -81,7 +81,7 @@
     for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
       let p = (i + t * 0.09) / h * 2.1 + 2.3, q = j / h * 2.1 + 7.1, sum = 0, amp = 0.5;
       for (let k = 0; k < 4; k++) { sum += amp * smooth(p, q); [p, q] = [p * 1.6 + q * 1.2 + 11.3, q * 1.6 - p * 1.2 + 4.7]; amp /= 2; }
-      if (bayer(i, j) < ease((sum - 0.44) / 0.4) * 0.22) px[j * w + i] = dim;
+      if (bayer(i, j) < ease((sum - 0.49) / 0.4) * 0.22) px[j * w + i] = dim;
     }
     x.putImageData(img, 0, 0);
   }
@@ -263,6 +263,7 @@
     }
     // The exam, sat inside the picture of the exam app.
     const m = shots.mjeksia, W = m.r - m.l;
+    if (S.ch === 4) P.push({ k: "sill", x1: m.l, x2: m.r, y: m.b - 6, made: true });
     if (S.ch === 4 && S.q < 3) {
       const inset = W < 420 ? 10 : 26, gap = 10, w = (W - inset * 2 - gap * 2) / 3, y = m.b - 56, ask = put("ask", m.l + inset, m.t + inset, W - inset * 2, 0);
       ask.style.height = "auto";

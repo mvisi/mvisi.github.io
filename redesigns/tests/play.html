@@ -5,9 +5,10 @@
 <pre id="log">…</pre>
 <script src="bot.js"></script>
 <script>
-const [w,h,s,touch,until,opts='']=location.hash.slice(1).split(';'),log=document.getElementById('log'),out=[];
+let [w,h,s,touch,until,opts='']=location.hash.slice(1).split(';'),log=document.getElementById('log'),out=[];
 const opt=Object.fromEntries(opts.split(',').filter(Boolean).map(o=>o.split('=')).map(([k,v])=>[k,v??true]));
 async function one(u,i){
+  if(u.includes('x')&&!isNaN(parseInt(u))){[w,h]=u.split('x');touch=+w<700;u='999'}
   localStorage.setItem('fallen-star',JSON.stringify({done:!!opt.done,best:0,ch:+(opt.ch??0)}));
   const d=document.createElement('div'),f=document.createElement('iframe');d.ariaHidden=true;
   d.style.cssText=`width:${w*s}px;height:${h*s}px;--r:${w<600?20:4}px`;f.width=w;f.height=h;f.style.transform=`scale(${s})`;f.src='../6-fallen-star/index.html';d.append(f);document.body.append(d);
