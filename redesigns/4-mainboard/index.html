@@ -160,12 +160,13 @@ function route(){
   const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
   const line=(x1,y1,x2,y2,k,n,bend)=>{const o=(k-(n-1)/2)*s,dx=x2-x1,dir=Math.sign(dx),a=y1+bend-dir*o*.414,d=`M${x1+o} ${y1}V${a}L${x2+o} ${a+Math.abs(dx)}V${y2}`;
     out+=`<path class="t" d="${d}"/><path class="h" d="${d}" transform="translate(-2.4 0)"/>`;if(k%3===1)out+=`<path class="c" pathLength="1" d="${d}" style="animation-delay:${(-rnd()*5.5).toFixed(2)}s"/>`};
+  const under=(e,x)=>{const m=at(e.nextElementSibling);return{x:b.width*x,y:m.y+m.h+(b.width<900?-20:26),via:1}};
   ends.forEach((e,i)=>{const t=at(e),n=+e.dataset.net,x=t.x+t.w/2,y=t.y-4;let from;
     if(i===0)from={x:c.x+c.w/2,y:c.y+c.h};
-    else if(i===1)from={x:b.width*.5,y:at(ends[0]).y+at(ends[0]).h+60};
-    else{const m=at(ends[1]);from={x:b.width*(.12+.05*i),y:m.y+m.h+60}}
+    else if(i===1)from=under(ends[0],.5);
+    else from=under(ends[1],.14+.12*i);
     const room=y-from.y,max=room*.8,dx=Math.max(-max,Math.min(max,x-from.x));
-    for(let k=0;k<n;k++)line(x-dx,from.y,x,y,k,n,Math.max(10,(room-Math.abs(dx))*.45));
+    for(let k=0;k<n;k++){line(x-dx,from.y,x,y,k,n,Math.max(14,(room-Math.abs(dx))*.4));if(from.via&&i>1&&b.width>=900)out+=`<circle cx="${x-dx+(k-(n-1)/2)*s*1}" cy="${from.y+(k%2?0:-14)}" r="5"/>`}
   });
   // Stubs that fan out from the chip's other pins and end in plated holes.
   const small=b.width<900;

@@ -7,7 +7,7 @@
 const [dir,w,h,s,at,press]=decodeURIComponent(location.hash.slice(1)).split(';');
 at.split(',').forEach(y=>{const d=document.createElement('div');d.ariaHidden=true;const x=0;const f=document.createElement('iframe');
   d.style.cssText=`width:${w*s}px;height:${h*s}px;--r:${w<600?26:4}px`;f.width=w;f.height=h;f.style.transform=`scale(${s})`;f.src=dir+'/index.html';
-  f.onload=()=>f.contentWindow.document.fonts.ready.then(()=>setTimeout(()=>{const c=f.contentWindow,D=c.document;D.documentElement.style.scrollBehavior='auto';
+  f.onload=()=>f.contentWindow.document.body.setAttribute('aria-hidden','true')||f.contentWindow.document.fonts.ready.then(()=>setTimeout(()=>{const c=f.contentWindow,D=c.document;D.documentElement.style.scrollBehavior='auto';
     const st=D.createElement('style');st.textContent='::-webkit-scrollbar{display:none}';D.head.append(st);
     const top=y.startsWith('.')||y.startsWith('#')?D.querySelector(y).getBoundingClientRect().top:y.endsWith('%')?parseFloat(y)/100*(D.documentElement.scrollHeight-h):+y;c.scrollTo(0,top);
     if(press)D.querySelectorAll(press)[0].click()},400));
