@@ -82,11 +82,11 @@ button:hover{outline:3px solid var(--ink);outline-offset:2px}
 .end footer{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-weight:600}
 
 @media(max-width:820px){
-  .print{--d:64vw!important}.cover time{display:none}
+  .print{--d:64vw!important}.cover time{display:none}.cover nav{justify-content:flex-end}
   h1{font-size:28.6vw;top:58px}h1 span:last-child{font-size:26vw;top:calc(100svh - 58px - 1.02em)}
   .cover .print,.cover .rider{--op:30% 50%}
   .lead p{grid-column:1/-1}
-  .p1 .print{aspect-ratio:1/1.1;--op:32% 50%;--x:46cqw}.p1 h2{font-size:14vw;white-space:normal}
+  .p1 .print{aspect-ratio:1/1.1;--op:32% 50%;--x:46cqw}.p1 h2{font-size:12.6vw;white-space:normal}
   .p1 .txt,.p1 .hint{grid-column:1/-1}
   .p2 h2,.p2 .txt,.p2 .print,.p3 .print,.p3 .r{grid-column:1/-1;grid-row:auto}
   .p2 h2{font-size:17vw}.p2 .print{margin:26px calc(var(--g)*-1);aspect-ratio:1/.9}.p2 .print img{object-position:0 50%}
@@ -111,7 +111,7 @@ button:hover{outline:3px solid var(--ink);outline-offset:2px}
 <article class="poster p1">
   <div class="print" id="ride"><img class="bit" src="../assets/bit-render.png" alt=""><img class="full" src="../assets/render-2560.webp" alt="The whole render: castle in the haze, dirt road, rider, stone wall and open valley"></div>
   <div class="row"><h2>Skanderbeg</h2>
-    <div class="hint"><p style="font-size:18px">The one-bit print is what the page is made of. The window shows what the game draws.</p><button type="button" aria-pressed="false" data-open="ride">Show it all in colour</button></div>
+    <div class="hint"><p style="font-size:18px">The print has two inks. The window shows the colours the game draws.</p><button type="button" aria-pressed="false" data-open="ride">Show it all in colour</button></div>
     <div class="txt"><p>Ride Skanderbeg's horse across 20 km of 1443 Albania, from the walls of Krujë to the Adriatic shore.</p><p class="with">Built with three.js and JavaScript</p><div class="links"><a href="https://skanderbeg.pages.dev/">Play Skanderbeg at Krujë</a></div></div></div>
 </article>
 <article class="poster p2">
