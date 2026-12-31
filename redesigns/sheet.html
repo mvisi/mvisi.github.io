@@ -11,6 +11,6 @@ setTimeout(()=>at.split(',').forEach(y=>{const d=document.createElement('div');d
     const st=D.createElement('style');st.textContent='::-webkit-scrollbar{display:none}';D.head.append(st);
     const top=y.startsWith('.')||y.startsWith('#')?D.querySelector(y).getBoundingClientRect().top:y.endsWith('%')?parseFloat(y)/100*(D.documentElement.scrollHeight-h):+y;c.scrollTo(0,top);
     if(press)D.querySelectorAll(press)[0].click()},400));
-  d.append(f);document.body.append(d)}),2500);
+  d.append(f);document.body.append(d)}),7500);
 addEventListener('hashchange',()=>location.reload());
 </script>
