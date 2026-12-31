@@ -33,6 +33,7 @@ ul{list-style:none;padding:0}
 .l.on .win img{left:0;transform:none}
 .l>button{all:unset;position:absolute;inset:0;cursor:pointer;z-index:2}
 .l>button:focus-visible{outline:4px solid #fff;outline-offset:-8px}
+.hp{display:none}
 .card{position:absolute;left:0;bottom:0;width:min(470px,60vw);background:var(--c);padding:22px 26px 24px;z-index:3;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .25s,transform .4s var(--e),visibility 0s .3s}
 .l.on .card{opacity:1;visibility:visible;transform:none;transition:opacity .35s .5s,transform .5s .45s var(--e),visibility 0s .45s}
 .card h2{font-size:clamp(28px,2.7vw,42px);line-height:1;letter-spacing:-.035em;font-weight:800}
@@ -60,7 +61,7 @@ ul{list-style:none;padding:0}
 footer{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:22px!important;font-weight:600}
 
 @media(max-width:820px){
-  .name{padding:14px 16px;font-size:17px}.name nav{gap:18px}
+  .name{padding:14px 16px;font-size:17px;white-space:nowrap}.hm{display:none}.hp{display:inline!important}.name nav{gap:18px}
   .five{flex-direction:column}.l{--open:100vw}.l .win{inset:9px 14px}
   .l.on{flex-grow:5.4}
   .win img{width:100vw;height:56svh;top:50%;left:0;transform:translateY(calc(var(--fy)*-1))}
@@ -75,7 +76,7 @@ footer{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wra
 </head>
 <body>
 <section class="wall" id="projects">
-  <div class="name"><h1>Visar Mullaj</h1><nav aria-label="Main"><a href="#more">More projects</a><a href="#writing">Blog</a><a href="https://mvisi.dev/resume.pdf">Resume</a></nav></div>
+  <div class="name"><h1>Visar Mullaj</h1><nav aria-label="Main"><a href="#more"><span class="hm">More projects</span><span class="hp">More</span></a><a href="#writing">Blog</a><a href="https://mvisi.dev/resume.pdf">Resume</a></nav></div>
   <div class="five">
     <article class="l V" style="--ax:50%;--ay:86%;--op:24% 50%;--fx:43%;--fy:64%"><div class="win v"><img src="../assets/render-2560.webp" alt="Skanderbeg on horseback among green hills, rendered in the game"></div><button aria-expanded="false" aria-label="V, open Skanderbeg at Krujë"></button>
       <div class="card"><h2>Skanderbeg at Krujë</h2><p>Ride Skanderbeg's horse across 20 km of 1443 Albania, from the walls of Krujë to the Adriatic shore.</p><small>Built with three.js and JavaScript</small><div class="links"><a href="https://skanderbeg.pages.dev/">Play it in the browser</a></div></div></article>
