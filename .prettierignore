@@ -3,3 +3,4 @@
 **/.astro/**
 **/public/**
 **/*.lock
+/redesigns
