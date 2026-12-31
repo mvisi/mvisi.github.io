@@ -47,18 +47,20 @@ export type Palette = ReturnType<typeof readPalette>;
 
 /** Resolves the site's colors for a canvas, as CSS and as packed pixels. */
 export function readPalette() {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 1;
-  const context = canvas.getContext("2d", { willReadFrequently: true })!;
   const probe = document.createElement("span");
+  // Under reduced motion, global.css gives every change a tiny transition, and
+  // the color read here would still be the one before it.
+  probe.style.transition = "none";
   document.body.append(probe);
   const css = {} as Record<Color, string>;
   const pixel = {} as Record<Color, number>;
   for (const name of Object.keys(COLORS) as Color[]) {
-    probe.style.color = COLORS[name];
-    context.fillStyle = getComputedStyle(probe).color;
-    context.fillRect(0, 0, 1, 1);
-    const [r = 0, g = 0, b = 0] = context.getImageData(0, 0, 1, 1).data;
+    // Mixed with itself in sRGB, a color reads as "color(srgb 0.1 0.2 0.3)".
+    probe.style.color = `color-mix(in srgb, ${COLORS[name]}, ${COLORS[name]})`;
+    const parts = getComputedStyle(probe).color.match(/[\d.e-]+/g) ?? [];
+    const [r = 0, g = 0, b = 0] = parts.map((part) =>
+      Math.round(clamp(Number(part), 0, 1) * 255)
+    );
     css[name] = `rgb(${r} ${g} ${b})`;
     pixel[name] = ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
   }

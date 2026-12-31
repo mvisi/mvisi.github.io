@@ -24,26 +24,39 @@ const pads = [
   hidden
   data-star
   aria-label="A loose star. Starts a small game."
-  class="group absolute top-[7.9rem] left-[calc(50%+min(50vw,21rem)-6.6rem)] size-[66px] cursor-pointer touch-manipulation p-[16.5px] data-away:invisible sm:top-[11.6rem] sm:left-[calc(50%+13.5rem)]"
+  class="absolute top-[7.9rem] left-[calc(50%+min(50vw,21rem)-6.6rem)] size-[66px] cursor-pointer touch-manipulation p-[16.5px] data-away:invisible sm:top-[11.6rem] sm:left-[calc(50%+13.5rem)]"
 >
   <svg
     viewBox="0 0 11 11"
     shape-rendering="crispEdges"
     aria-hidden="true"
-    class="loose size-[33px] overflow-visible group-hover:animate-none group-focus-visible:animate-none"
+    class="size-[33px] overflow-visible"
   >
-    <path
-      d="M5 3h1v1H5zM5 7h1v1H5zM3 5h1v1H3zM7 5h1v1H7z"
-      class="twinkle fill-accent"
-    ></path>
-    <path d="M4 5h3v1H4zM5 4h1v3H5z" class="fill-accent"></path>
-    <g class="invisible group-hover:visible group-focus-visible:visible">
+    <g class="asleep fill-accent">
+      <path
+        d="M5 3h1v1H5zM5 7h1v1H5zM3 5h1v1H3zM7 5h1v1H7z"
+        class="twinkle"
+      ></path>
+      <path d="M4 5h3v1H4zM5 4h1v3H5z"></path>
+    </g>
+    <g class="body">
       <path
         d="M5 2h1v1h1v1h2v1H8v2H7v1H4V7H3V5H2V4h2V3h1z"
         class="fill-[oklch(0.93_0.03_262)]"
       ></path>
-      <path d="M4 5h1v1H4zM6 5h1v1H6z" class="fill-background"></path>
+      <g data-eyes class="fill-background">
+        <path class="eyes" d="M4 5h1v1H4zM6 5h1v1H6z"></path>
+        <path class="closed-eyes" d="M4 5.67h1V6H4zM6 5.67h1V6H6z"></path>
+      </g>
+      <path
+        class="smile fill-background"
+        d="M4.33 6.33h.33v.33h1.67v-.33H6.67v.67H4.33z"
+      ></path>
     </g>
+    <path
+      d="M0 3h1v1H0zM10 3h1v1h-1zM1 8h1v1H1zM9 8h1v1H9zM5 -2h1v1H5z"
+      class="sparks fill-accent"
+    ></path>
   </svg>
 </button>
 
@@ -53,13 +66,13 @@ const pads = [
     aria-hidden="true"
     data-darkness
     hidden
-    class="pointer-events-none fixed top-0 left-0 z-5 [image-rendering:pixelated]"
+    class="pointer-events-none fixed top-0 left-0 z-5 transition-none [image-rendering:pixelated]"
   ></canvas>
   <canvas
     aria-hidden="true"
     data-sprites
     hidden
-    class="pointer-events-none fixed top-0 left-0 z-6"
+    class="pointer-events-none fixed top-0 left-0 z-6 transition-none"
   ></canvas>
   <div
     data-bar
@@ -127,13 +140,27 @@ const pads = [
 </template>
 
 <style>
-  /* At rest it is one more star in the sky, a little out of step with the others. */
+  /* It opens its eyes a moment after the page does. Reaching for it gets a
+     smile and a few sparks. */
+  [data-star]:not([data-awake], :hover, :focus-visible) .body,
+  [data-star]:is([data-awake], :hover, :focus-visible) .asleep,
+  [data-blink] .eyes,
+  [data-star]:not([data-blink]) .closed-eyes,
+  [data-star]:not([data-hop], :hover, :focus-visible) :is(.smile, .sparks) {
+    display: none;
+  }
+  [data-star]:active .body {
+    transform: translateY(1px);
+  }
   @media (prefers-reduced-motion: no-preference) {
     .twinkle {
       animation: twinkle 2.6s steps(1) infinite;
     }
-    .loose {
-      animation: loose 9s 3s infinite;
+    [data-star]:is(:hover, :focus-visible, [data-hop]) .body {
+      animation: hop 0.6s steps(1);
+    }
+    [data-star]:is(:hover, :focus-visible, [data-hop]) .sparks {
+      animation: sparks 0.6s steps(1);
     }
   }
   @keyframes twinkle {
@@ -144,26 +171,41 @@ const pads = [
       opacity: 0.6;
     }
   }
-  @keyframes loose {
+  /* In dots of the drawing, so each step is 1 to 6 CSS px. */
+  @keyframes hop {
     0%,
-    86%,
+    50% {
+      transform: translateY(0.67px);
+    }
+    10%,
+    40% {
+      transform: translateY(-1px);
+    }
+    20% {
+      transform: translateY(-2px);
+    }
+    60%,
+    80% {
+      transform: translateY(-0.67px);
+    }
+    90%,
     100% {
       transform: none;
     }
-    88% {
-      transform: translate(0, 3px);
+  }
+  @keyframes sparks {
+    0% {
+      opacity: 0;
     }
-    90% {
-      transform: translate(3px, 6px);
+    20% {
+      opacity: 1;
     }
-    92% {
-      transform: translate(-3px, 9px);
+    55% {
+      opacity: 0.3;
     }
-    94% {
-      transform: translate(0, 9px);
-    }
-    97% {
-      transform: translate(0, -3px);
+    75%,
+    100% {
+      opacity: 1;
     }
   }
 
@@ -184,6 +226,7 @@ const pads = [
 </style>
 
 <script>
+  import { createIdle } from "@/lib/fallenStar/idle";
   import { createSky } from "@/lib/fallenStar/sky";
   import type { Game } from "@/lib/fallenStar/game";
 
@@ -193,6 +236,7 @@ const pads = [
     const starfield = document.querySelector<HTMLElement>("[data-starfield]");
     if (!starfield) return;
     const sky = createSky(star, starfield, signal);
+    createIdle(star, signal);
 
     let loading: Promise<Game> | undefined;
     function load() {
