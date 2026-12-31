@@ -6,6 +6,7 @@
 <script src="bot.js"></script>
 <script>
 let [w,h,s,touch,until,opts='']=location.hash.slice(1).split(';'),log=document.getElementById('log'),out=[];
+if(opts.includes('clean'))log.hidden=true;
 const opt=Object.fromEntries(opts.split(',').filter(Boolean).map(o=>o.split('=')).map(([k,v])=>[k,v??true]));
 async function one(u,i){
   if(u.includes('x')&&!isNaN(parseInt(u))){[w,h]=u.split('x');touch=+w<700;u='999'}
