@@ -330,7 +330,7 @@
   const keys = { left: false, right: false, down: false, jump: false };
   // A tap can start and end between two frames, so every press is held until the game has seen it once.
   const unseen = new Set(), ended = new Set();
-  const hold = (k, on) => { if (on) { keys[k] = true; unseen.add(k); ended.delete(k); } else if (unseen.has(k)) ended.add(k); else keys[k] = false; };
+  const pressKey = (k, on) => { if (on) { keys[k] = true; unseen.add(k); ended.delete(k); } else if (unseen.has(k)) ended.add(k); else keys[k] = false; };
   const settle = () => { unseen.clear(); for (const k of ended) keys[k] = false; ended.clear(); };
   const rand = () => ((seed = (seed * 16807) % 2147483647), seed / 2147483647);
   const time = () => `${Math.floor(S.time / 60)}:${String(Math.floor(S.time % 60)).padStart(2, "0")}`;
@@ -697,8 +697,8 @@
   }
 
   // ---------------------------------------------------------------- one step of time
-  function step(dt) { tick(dt); settle(); }
-  function tick(dt) {
+  function step(dt) { advanceBy(dt); settle(); }
+  function advanceBy(dt) {
     clockT += dt;
     if (mode === "fall") {
       const far = S.to.y - S.from.y, wait = 0.75, T = still.matches ? 0.4 : 1 + far / 3000, t = (clockT - wait) / T;
@@ -839,16 +839,16 @@
     const k = MAP[e.key.length === 1 ? e.key.toLowerCase() : e.key];
     if (!k || (e.key === " " && e.target.closest?.("button"))) return;
     e.preventDefault();
-    if (!e.repeat) hold(k, true);
+    if (!e.repeat) pressKey(k, true);
   });
-  addEventListener("keyup", (e) => { const k = MAP[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) hold(k, false); });
+  addEventListener("keyup", (e) => { const k = MAP[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) pressKey(k, false); });
   addEventListener("blur", release);
   // Tabbing into the page means the visitor wants the page.
   page.addEventListener("focusin", () => { if (mode !== "quiet" && mode !== "exit") { const y = scrollY; exit(true); scrollTo(0, y); } });
   addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") document.body.classList.add("touch"); }, true);
   if (matchMedia("(pointer: coarse)").matches) document.body.classList.add("touch");
   for (const b of $$("button", pads)) {
-    const set = (on) => (e) => { e.preventDefault(); hold(b.dataset.key, on); b.classList.toggle("down", on); if (on) try { b.setPointerCapture(e.pointerId); } catch {} };
+    const set = (on) => (e) => { e.preventDefault(); pressKey(b.dataset.key, on); b.classList.toggle("down", on); if (on) try { b.setPointerCapture(e.pointerId); } catch {} };
     b.addEventListener("pointerdown", set(true));
     for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) b.addEventListener(t, set(false));
     b.addEventListener("contextmenu", (e) => e.preventDefault());
