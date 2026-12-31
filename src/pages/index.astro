@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import Universal from "@/layouts/Universal.astro";
 import PostList from "@/components/PostList.astro";
 import Starfield from "@/components/Starfield.astro";
+import FallenStar from "@/components/FallenStar.astro";
 import projects, { moreProjects } from "@/lib/data/projects";
 import { EMAIL, socials } from "@/consts";
 import MailIcon from "@/assets/icons/mail.svg";
@@ -44,6 +45,7 @@ const heroLinks = [
         </li>
       ))}
     </ul>
+    <FallenStar />
   </section>
 
   <section id="projects" aria-labelledby="projects-title" class="scroll-mt-8">

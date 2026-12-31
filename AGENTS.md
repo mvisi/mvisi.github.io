@@ -19,7 +19,8 @@ Use concise comments to explain non-obvious intent or constraints.
 
 Pages are Astro components rendered to static HTML, with no UI framework. Keep
 client JavaScript to small `<script>` tags, like the home page's WebGL
-starfield, the copy button, and the footer clock.
+starfield, the copy button, and the navbar clock. The one exception is Fallen
+star, the game in `src/lib/fallenStar`, which downloads only when it is started.
 
 ## Documentation
 
