@@ -38,6 +38,6 @@ async function one(u,i){
   if(opt.exit&&q.S){g.exit(true);const a=win.scrollY;errs+=` exit: scroll ${before}→${a}, layer ${D.querySelector('.layer').childElementCount}, copy "${D.querySelector('#copy').textContent}", class "${D.documentElement.className}"`}
   out[i]=`${w}x${h} ${u}: ${marks.join(' ')} | t=${t.toFixed(1)} ${why} ${errs}`+(q.S?` | hurts ${q.S.hurts} caught ${q.S.caught} touched ${q.S.touched.size}/${q.P.filter(p=>p.text).length} hud "${D.querySelector('.hud p').textContent}"`:'');log.textContent=out.filter(Boolean).join('\n');
 }
-(async()=>{let i=0;for(const u of until.split(','))await one(u,i++);log.textContent+='\nEND'})();
+setTimeout(async()=>{let i=0;for(const u of until.split(','))await one(u,i++);log.textContent+='\nEND'},2500);
 addEventListener('hashchange',()=>location.reload());
 </script>
